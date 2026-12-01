@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "name": "Wege und Stimmen · Demonstration",
+  "sections": [
+    {
+      "id": "welcome",
+      "name": "Begrüßung",
+      "type": "live",
+      "duration": 0,
+      "fade": 0.8,
+      "start": 0,
+      "end": 0,
+      "autoNext": false,
+      "studioOneRef": "",
+      "frames": [
+        {
+          "media": "media/bild-1.png",
+          "at": null
+        }
+      ]
+    },
+    {
+      "id": "first",
+      "name": "Die Ankunft · Hörspiel",
+      "type": "timed",
+      "duration": 12,
+      "fade": 0.8,
+      "start": 0,
+      "end": 2,
+      "autoNext": false,
+      "studioOneRef": "",
+      "frames": [
+        {
+          "media": "media/bild-2.png",
+          "at": null
+        },
+        {
+          "media": "media/bild-3.png",
+          "at": 4
+        },
+        {
+          "media": "media/bild-4.png",
+          "at": 8
+        }
+      ]
+    },
+    {
+      "id": "story",
+      "name": "Freie Erzählung",
+      "type": "live",
+      "duration": 0,
+      "fade": 0.8,
+      "start": 0,
+      "end": 2,
+      "autoNext": false,
+      "studioOneRef": "",
+      "frames": [
+        {
+          "media": "media/bild-4.png",
+          "at": null
+        },
+        {
+          "media": "media/bild-5.png",
+          "at": null
+        },
+        {
+          "media": "media/bild-3.png",
+          "at": null
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "name": "Die Entscheidung · Hörspiel",
+      "type": "timed",
+      "duration": 10,
+      "fade": 0,
+      "start": 0,
+      "end": 2,
+      "autoNext": false,
+      "studioOneRef": "",
+      "frames": [
+        {
+          "media": "media/bild-2.png",
+          "at": null
+        },
+        {
+          "media": "media/bild-5.png",
+          "at": 3
+        },
+        {
+          "media": "media/bild-6.png",
+          "at": 7
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "name": "Abschluss",
+      "type": "live",
+      "duration": 0,
+      "fade": 0.8,
+      "start": 0,
+      "end": 0,
+      "autoNext": false,
+      "studioOneRef": "",
+      "frames": [
+        {
+          "media": "media/bild-6.png",
+          "at": null
+        }
+      ]
+    }
+  ]
+}
