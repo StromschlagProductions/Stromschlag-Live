@@ -50,8 +50,16 @@ const etag = (project) =>
   createHash("sha256").update(JSON.stringify(project)).digest("hex");
 const authorized = (value) =>
   typeof value === "string" &&
-  value.length === key.length &&
+  Buffer.byteLength(value) === Buffer.byteLength(key) &&
   timingSafeEqual(Buffer.from(value), Buffer.from(key));
+function sameOrigin(request) {
+  if (!request.headers.origin) return true;
+  try {
+    return new URL(request.headers.origin).host === request.headers.host;
+  } catch {
+    return false;
+  }
+}
 function broadcast() {
   const state = JSON.stringify({
     type: "state",
@@ -91,8 +99,7 @@ const server = http.createServer(async (request, response) => {
   );
   try {
     const url = new URL(request.url, "http://localhost");
-    const origin = request.headers.origin;
-    if (origin && new URL(origin).host !== request.headers.host)
+    if (!sameOrigin(request))
       return reply(response, 403, { error: "Fremder Ursprung gesperrt." });
     if (url.pathname === "/api/access") {
       const local = ["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(
@@ -206,12 +213,12 @@ const server = http.createServer(async (request, response) => {
   }
 });
 server.on("upgrade", (request, socket, head) => {
+  socket.on("error", () => socket.destroy());
   const url = new URL(request.url, "http://localhost");
   if (
     url.pathname !== "/live" ||
     !authorized(url.searchParams.get("key")) ||
-    (request.headers.origin &&
-      new URL(request.headers.origin).host !== request.headers.host)
+    !sameOrigin(request)
   )
     return socket.destroy();
   wss.handleUpgrade(request, socket, head, (client) =>

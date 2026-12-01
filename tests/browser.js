@@ -213,6 +213,14 @@ try {
   pass(
     "Schreib-/Projektzugriff erfordert Schlüssel, fremder Ursprung gesperrt",
   );
+  for (const [invalidKey, origin] of [["é".repeat(48), base], [key, "invalid-origin"]]) {
+    await new Promise((resolve, reject) => {
+      const denied = new WebSocket("ws://localhost:3101/live?key=" + encodeURIComponent(invalidKey), { origin });
+      denied.on("open", () => { denied.close(); reject(new Error("Ungültiger Zugang wurde akzeptiert.")); });
+      denied.on("error", () => resolve());
+    });
+    assert.equal((await fetch(base)).status, 200);
+  }
   const ws = new WebSocket("ws://localhost:3101/live?key=" + key);
   let latest;
   ws.on("message", (raw) => {
