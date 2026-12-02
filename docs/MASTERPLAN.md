@@ -43,3 +43,7 @@ Simulation wird ausdrücklich im Vorbereitungsbereich gewählt. Beim Verlust ein
 ## Stand 0.3 DEV
 
 Die konkrete Song-Lösung verwendet einen gemeinsamen stillen Erzähl-Loop und definierte Hörspielpositionen. Die hostseitige Regie soll am Clipende auch ohne LIVE-Verbindung in den Loop ausfahren. Feste Bilder folgen empfangenen Positionen, einschließlich Positionssprüngen. Pause in freien Abschnitten stoppt ausschließlich deren lokale Erzählzeit. Der tatsächliche Hoststopp ist eine getrennte Aktion. Die konkrete SDK-Anbindung und Windows-MIDI bleiben ein Machbarkeitstest. Bisherige Bibliotheks-/Präsentationsprojekte bleiben lesbar. Details und Grenzen stehen in STUDIO-ONE-ANBINDUNG.md.
+
+## Auftrag 04 · Windows MIDI Services
+
+Quellenstand 2. Dezember 2026. Die anwendungsgebundene Virtual-Device-Lebensdauer ist bei Microsoft dokumentiert. Die aktuell veröffentlichte neue API wird weiterhin als Preview verteilt. Der Quellstand enthält deshalb eine rein lesende Voraussetzungserkennung, deren Ergebnis im Vorbereitungsbereich erscheint. Automatische Porterzeugung wird noch nicht angeboten. Der bisherige MIDI-Steuerweg bleibt verfügbar. Vor einer Umsetzung sind reguläre API-/OS-Verfügbarkeit sowie WinMM-, SysEx- und Studio-One-Verhalten am Veranstaltungs-Laptop nachzuweisen. Das bestehende 0.3-Paket bleibt unverändert. Details stehen in WINDOWS-MIDI-SERVICES-AUFTRAG-04.md.

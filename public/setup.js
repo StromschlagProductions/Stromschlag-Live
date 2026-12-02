@@ -112,3 +112,25 @@ window.addEventListener("live-state", () => {
       " · vor Freigabe mit der Sekundenanzeige im Song abgleichen"
     : "";
 });
+
+async function checkWindowsMidi(refresh = false) {
+  const query = refresh ? "?refresh=1" : "";
+  try {
+    const report = await (
+      await api("/api/daw/windows-midi-services" + query)
+    ).json();
+    $("#windows-midi-status").textContent = report.message;
+    $("#windows-midi-release").textContent = report.releaseMessage || "";
+  } catch {
+    $("#windows-midi-status").textContent =
+      "Windows-MIDI-Prüfung nicht verfügbar. Bestehende MIDI-Ports bleiben bedienbar.";
+  }
+}
+$("#windows-midi-check").onclick = () => checkWindowsMidi(true);
+let windowsMidiChecked = false;
+window.addEventListener("live-state", () => {
+  if (!windowsMidiChecked) {
+    windowsMidiChecked = true;
+    checkWindowsMidi();
+  }
+});

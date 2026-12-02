@@ -10,6 +10,7 @@ import {
   timingSafeEqual,
 } from "node:crypto";
 import { WebSocketServer, WebSocket } from "ws";
+import { WindowsMidiServicesAvailability } from "./windows-midi-services.js";
 import { DawController } from "./daw.js";
 import { MusicController } from "./music.js";
 import { LiveEngine } from "./model.js";
@@ -36,6 +37,8 @@ const engine = new LiveEngine();
 const music = new MusicController();
 engine.score = music;
 const daw = new DawController();
+const midiServices = new WindowsMidiServicesAvailability();
+midiServices.refresh();
 engine.daw = daw;
 const first = (await store.list())[0];
 engine.start(await store.load(first.id), first.id);
@@ -129,6 +132,17 @@ const server = http.createServer(async (request, response) => {
         });
       if (request.method === "GET" && url.pathname === "/api/projects")
         return reply(response, 200, await store.list());
+      if (
+        request.method === "GET" &&
+        url.pathname === "/api/daw/windows-midi-services"
+      ) {
+        const report =
+          url.searchParams.get("refresh") === "1"
+            ? await midiServices.refresh()
+            : await (midiServices.inFlight ||
+                Promise.resolve(midiServices.result));
+        return reply(response, 200, report);
+      }
       if (request.method === "GET" && url.pathname === "/api/daw/ports")
         return reply(response, 200, await daw.ports());
       if (request.method === "GET" && url.pathname === "/api/music/instances") {
