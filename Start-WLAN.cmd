@@ -1,6 +1,6 @@
 @echo off
 cd /d "%~dp0"
-title STROMSCHLAG LIVE 0.1 DEV - Privates WLAN
+title STROMSCHLAG LIVE 0.2 DEV - Privates WLAN
  echo Dieses Programm gibt die Bedienung im lokalen Netzwerk frei.
  echo Nur im privaten Veranstaltungs-WLAN verwenden.
  echo Keine Portweiterleitung am Router einrichten.

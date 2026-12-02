@@ -6,28 +6,36 @@ Ein Erzähler bedient die Veranstaltung mit wenigen Gesten und einzelnen Tastend
 
 Ein einzelner Node-Prozess bietet geringe Installationskosten und eine gemeinsame Zustandsquelle für Windows, iPad und Publikumsbildschirm. Browseroberflächen vermeiden native iPad-Werkzeuge und funktionieren mit lokalen Assets. Die enthaltene Windows-Laufzeit ermöglicht den Start per Doppelklick. Zwei kleine Laufzeitbibliotheken übernehmen WebSocket-Framing und ZIP-Verarbeitung. Die Wartung bleibt bei lesbaren ES-Modulen und Webstandards.
 
-A, Live Server, hält die aktive Projektkopie und die monotone Uhr. B, Remote, sendet benannte Aktionen und simulierte Musikwerte. C, Player, lädt den Bildzustand unabhängig von B. D, Editor, speichert Projekte unabhängig von der laufenden Sitzung. Alle Live-Clients erhalten vollständige Snapshots. Die Verbindung transportiert keine Audiodaten.
+A, Live Server, hält die aktive Projektkopie und die monotone Uhr. B, Remote, sendet benannte Präsentationsaktionen und musikalische Bedienabsichten. C, Player, lädt den Bildzustand unabhängig von B. D, Editor, speichert Projekte unabhängig von der laufenden Sitzung. Alle Live-Clients erhalten vollständige Snapshots. Die Verbindung transportiert keine Audiodaten.
 
-## Stand 0.1 DEV
+## Basis 0.1 DEV
 
-Zwei Abschnittstypen, optionale Live-Cues, zeitgebundene Bilder, manuelle Navigation, Pause, definierte Start-/Endbilder, explizite automatische Übergänge, Schwarzblende, harte Schnitte und Überblendung. Portable ZIP-Projekte mit versioniertem JSON und relativen Medienpfaden. Touch-Remote mit XY/Z, Präsenz, Lautstärke, Simulatoranzeigen und Rollenaktivität. Windows-seitig bedienbarer Editor. Neutrales Demoprojekt mit fünf Abschnitten und sechs eigenen Testbildern.
+Zwei Abschnittstypen, optionale Live-Cues, zeitgebundene Bilder, manuelle Navigation, Pause, definierte Start-/Endbilder, explizite automatische Übergänge, Schwarzblende, harte Schnitte und Überblendung. Portable ZIP-Projekte mit versioniertem JSON und relativen Medienpfaden. Touch-Remote mit XY/Z, Dichte, Lautstärke, Simulatoranzeigen und Rollenaktivität. Windows-seitig bedienbarer Editor. Neutrales Demoprojekt mit fünf Abschnitten und sechs eigenen Testbildern.
 
-Der Simulator liefert Beispielregionen dynamisch über den Server. Seine Steuerungsgrenze nimmt Normalwerte entgegen und liefert Beschriftungen, Spielart, Tonart und Rollen zurück. Ein späterer Adapter kann diese Klasse ersetzen. Die Zuordnung zu STROMSCORE bleibt offen. Alle Musikwerte und der Hörspieltransport sind ausschließlich simuliert.
+Der Simulator liefert Beispielregionen dynamisch über den Server. Seine Steuerungsgrenze nimmt Normalwerte entgegen und liefert Beschriftungen, Spielart, Tonart und Rollen zurück. Der reale Adapter ergänzt diese Klasse seit 0.2. Die Zuordnung zu STROMSCORE erfolgt seit 0.2 über den unveränderten Partnerclient für stromscore.live/1. Die Basis 0.1 simulierte Musik und Hörspieltransport. 0.2 ergänzt einen ausdrücklich zugeordneten realen Musikbetrieb. Die Hörspieluhr bleibt simuliert.
 
 ## Praktische Abnahme vor weiteren Entwicklungen
 
 Windows 11 x64 starten und Firewallfreigabe im privaten Netzwerk prüfen. iPad im TP-Link-WLAN verbinden. Home-Bildschirm und Safari-Gesten auf realer Hardware prüfen. Zweitbildschirm einschließlich Vollbild, Schwarzblende und Überblendungen beobachten. Den vollständigen Demoablauf mehrfach mit längeren Erzählungen, Pause, Bildrücksprüngen und temporärem WLAN-Ausfall spielen. Eigenes Projekt exportieren, auf zweitem Windows-Rechner importieren und ohne Internet öffnen. Danach konkrete Bedienungsrückmeldungen gemeinsam auswerten.
 
-Diese praktische Abnahme steht aus. Die Browser-Simulation ersetzt sie nicht. Nach Übergabe dieses Prototyps wird die Entwicklung angehalten.
+Diese praktische Abnahme steht aus. Die Browser-Simulation ersetzt sie nicht. Nach Übergabe von 0.2 DEV wird die Entwicklung bis zur gemeinsamen praktischen Abnahme angehalten.
 
 ## Geplante Erweiterungen
 
-- Bidirektionale Kommunikation mit STROMSCORE 4.0 und Übernahme realer Custom-Stimmungsfelder. Protokoll und Adapter gemeinsam mit dessen Entwicklung definieren.
+- Die bidirektionale STROMSCORE-Anbindung und originale Custom-Geometrie sind seit 0.2 DEV implementiert. Die Windows-/Studio-One-/iPad-Hardwareabnahme bleibt offen.
 - Studio-One-Transport, Szenensteuerung und echte Synchronisation mit Hörspielausschnitten. Die simulierte Uhr durch eine verlässliche Transportquelle ergänzen.
-- Score-Lautstärke in Studio One steuern. Präsenz und Pegel weiterhin getrennt behandeln.
+- Score-Lautstärke in Studio One steuern. Dichte und Pegel weiterhin getrennt behandeln.
 - MIDI-Controller und Fußtaster als zusätzliche Eingabewege für dieselben Serveraktionen.
 - Optionale intelligente Bildkopplung mit XY-Bewegungen, Mindeststandzeiten, Haltefunktion und bewusstem Überschreiten von Schwellen. Hysterese und explizite Freigaben müssen verhindern, dass kleine musikalische Bewegungen neue Bilder auslösen.
 - Musikalische und visuelle Ereignisse koppeln. Kamerafahrten und langsame Zoombewegungen ergänzen.
 - Bühnenhärtung mit Sitzungsschutz, differenzierten Clientrechten, optionalem lokalem TLS, Wiederherstellung, Notfallbedienung und umfassenderer Medienprüfung.
 
 Eine Audioengine, VST-Hosting und eine DAW-Nachbildung gehören nicht zur Architektur dieses Projekts. Das separate STROMSCORE-Repository wird durch diesen Auftrag nicht verändert.
+
+## Stand 0.2 DEV
+
+Der unveränderte Node-Client aus Partnercommit 74e7db5 implementiert den authentifizierten Loopback-Transport stromscore.live/1. Die Vorbereitung führt lokale Deskriptoren auf und verlangt eine ausdrückliche einzelne Zuordnung. Wiederverbindungen lesen den Deskriptor neu, beginnen mit neuer Sitzung und übernehmen einen vollständigen aktuellen Zustand. Ausstehende Befehle werden verworfen.
+
+Die Remote zeigt tatsächliche Parameter, angefragte und übernommene Spielart, Harmonie, Tonart, Transportbeobachtung, Originalpolygone und Rollen aus dem Plugin. Anschlagszähler markieren kurze Ereignisse. Veraltete Hostbeobachtungen werden kenntlich gemacht. DICHTE ersetzt die bisherige Bezeichnung vollständig. Ein Lautstärkeregler ist erst im separaten Studio-One-Paket sinnvoll.
+
+Simulation wird ausdrücklich im Vorbereitungsbereich gewählt. Beim Verlust einer realen Musikverbindung bleiben Musikbedienelemente gesperrt und die Präsentationssteuerung unabhängig verfügbar. Token und Netzwerkzuordnung gehören nicht in Projektdateien.

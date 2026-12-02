@@ -149,8 +149,13 @@ const server = http.createServer(async (request, response) => {
       }
       // Schreibzugriffe nacheinander ausführen, auch bei mehreren Editoren.
       const operation = async () => {
-        if (request.method === "POST" && url.pathname === "/api/music/configure") {
-          await music.configure(JSON.parse((await body(request, 4096)).toString()));
+        if (
+          request.method === "POST" &&
+          url.pathname === "/api/music/configure"
+        ) {
+          await music.configure(
+            JSON.parse((await body(request, 4096)).toString()),
+          );
           broadcast();
           return reply(response, 200, { ok: true });
         }

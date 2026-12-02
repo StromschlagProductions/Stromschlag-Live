@@ -79,8 +79,12 @@ try {
     } catch {}
     await new Promise((r) => setTimeout(r, 100));
   }
-  const access = await (await fetch(base + '/api/access')).json();
-  await fetch(base + '/api/music/configure', { method:'POST', headers:{'X-Live-Key':access.key,'Content-Type':'application/json'}, body:JSON.stringify({mode:'simulation'}) });
+  const access = await (await fetch(base + "/api/access")).json();
+  await fetch(base + "/api/music/configure", {
+    method: "POST",
+    headers: { "X-Live-Key": access.key, "Content-Type": "application/json" },
+    body: JSON.stringify({ mode: "simulation" }),
+  });
   browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_PATH || "/usr/bin/chromium",
     headless: true,
@@ -215,10 +219,19 @@ try {
   pass(
     "Schreib-/Projektzugriff erfordert Schlüssel, fremder Ursprung gesperrt",
   );
-  for (const [invalidKey, origin] of [["é".repeat(48), base], [key, "invalid-origin"]]) {
+  for (const [invalidKey, origin] of [
+    ["é".repeat(48), base],
+    [key, "invalid-origin"],
+  ]) {
     await new Promise((resolve, reject) => {
-      const denied = new WebSocket("ws://localhost:3101/live?key=" + encodeURIComponent(invalidKey), { origin });
-      denied.on("open", () => { denied.close(); reject(new Error("Ungültiger Zugang wurde akzeptiert.")); });
+      const denied = new WebSocket(
+        "ws://localhost:3101/live?key=" + encodeURIComponent(invalidKey),
+        { origin },
+      );
+      denied.on("open", () => {
+        denied.close();
+        reject(new Error("Ungültiger Zugang wurde akzeptiert."));
+      });
       denied.on("error", () => resolve());
     });
     assert.equal((await fetch(base)).status, 200);
@@ -243,7 +256,9 @@ try {
   pass("20 wiederholte WEITER-Nachrichten führen zu einem Abschnittswechsel");
   // Gezielter Transportabbruch. Player und zweiter Client bleiben verbunden.
   await player.waitForFunction(() =>
-    [...document.images].some(img => img.style.opacity === "1" && img.src.endsWith("bild-4.png")),
+    [...document.images].some(
+      (img) => img.style.opacity === "1" && img.src.endsWith("bild-4.png"),
+    ),
   );
   const shown = await player.evaluate(
     () => [...document.images].find((img) => img.style.opacity === "1")?.src,

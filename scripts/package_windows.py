@@ -22,7 +22,7 @@ expected = next(line.split()[0] for line in checksums.splitlines() if line.split
 actual = hashlib.sha256(archive.read_bytes()).hexdigest()
 if actual != expected:
     raise SystemExit('SHA256-Abweichung. Download verwerfen und Ursache pruefen.')
-staging = DIST / 'STROMSCHLAG-LIVE-0.1-DEV-Windows-x64'
+staging = DIST / 'STROMSCHLAG-LIVE-0.2-DEV-Windows-x64'
 if staging.exists():
     shutil.rmtree(staging)
 staging.mkdir()

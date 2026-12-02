@@ -1,6 +1,6 @@
 @echo off
 cd /d "%~dp0"
-title STROMSCHLAG LIVE 0.1 DEV - SIMULATION
+title STROMSCHLAG LIVE 0.2 DEV
 start "" "http://localhost:3000"
 "%~dp0runtime\node.exe" "%~dp0src\server.js"
 pause

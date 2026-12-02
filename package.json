@@ -1,17 +1,18 @@
 {
   "name": "stromschlag-live",
-  "version": "0.1.0-dev",
+  "version": "0.2.0-dev",
   "private": true,
   "type": "module",
-  "description": "Lokale Präsentationsregie mit simulierter Musiksteuerung",
+  "description": "Lokale Präsentationsregie mit bidirektionaler STROMSCORE-Anbindung",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
     "start": "node src/server.js",
     "test": "node --test tests/*.test.js",
-    "test:browser": "node tests/browser.js",
-    "package:windows": "python3 scripts/package_windows.py"
+    "test:browser": "node tests/browser.js && node tests/browser-music.js",
+    "package:windows": "python3 scripts/package_windows.py",
+    "test:processor": "node tests/processor-e2e.js"
   },
   "dependencies": {
     "fflate": "0.8.3",

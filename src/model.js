@@ -135,8 +135,10 @@ export class LiveEngine {
     if (message.session !== this.session)
       throw new Error("Veraltete Sitzung. Zustand wird aktualisiert.");
     this.tick();
-    if (message.action === "music") return this.score.set(message.values || {}, message.musicSession);
-    else if (message.action === "musicOp") return this.score.operate(message.payload, message.musicSession);
+    if (message.action === "music")
+      return this.score.set(message.values || {}, message.musicSession);
+    else if (message.action === "musicOp")
+      return this.score.operate(message.payload, message.musicSession);
     else if (message.action === "blackout")
       this.blackout = Boolean(message.value);
     else {

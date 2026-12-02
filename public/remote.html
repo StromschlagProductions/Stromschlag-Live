@@ -1,19 +1,159 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#181a18"><link rel="manifest" href="/app.webmanifest"><link rel="apple-touch-icon" href="/icon.png"><title>Live Remote · STROMSCHLAG</title><link rel="stylesheet" href="/style.css"></head>
-<body>
-<header><div class="brand"><h1>STROMSCHLAG LIVE</h1><span class="version">0.2 DEV</span></div><nav><a href="/setup">Musik vorbereiten</a><span id="connection" class="status">Verbinde…</span></nav></header>
-<div id="notice" hidden></div>
-<main class="remote">
-<section class="music">
-<div class="row" style="justify-content:space-between"><span class="eyebrow">Stimmungsfeld</span><small id="music-info">Musikbetrieb vorbereiten</small></div>
-<div class="field-wrap"><div id="field" role="group" aria-label="Stimmungsfeld. Ein Finger bewegt Färbung und Intensität. Zwei Finger verändern Unruhe."><canvas id="geometry" aria-hidden="true"></canvas><div id="regions"></div><div id="performed-point" hidden></div><div id="ring"></div><div id="point"></div><span id="field-name"></span></div></div>
-<div class="axes"><span>← Färbung →</span><span>Intensität ↑</span></div>
-<div class="music-controls"><label>DICHTE<input id="density" data-music disabled type="range" min="0" max="1" step="0.01"></label><label>UNRUHE <span id="z-value"></span><input id="z" data-music disabled type="range" min="0" max="1" step="0.01"></label></div>
-<div class="music-actions"><button id="hold" data-music disabled>Harmonie halten</button><button id="alternative" data-music disabled>Alternative</button><button id="back" data-music disabled>Zurück</button></div>
-<div class="selectors"><label>Stil<select id="style" data-music disabled></select></label><label>Custom-Feld<select id="custom-field" data-music disabled></select></label></div>
-<div class="roles" id="roles" aria-label="Rollenaktivität"></div>
-<details><summary class="muted">Alternative XY-Bedienung</summary><div class="row"><label>Färbung<input data-music disabled id="x" type="range" min="0" max="1" step="0.01"></label><label>Intensität<input data-music disabled id="y" type="range" min="0" max="1" step="0.01"></label></div></details>
-</section>
-<section class="cue panel"><div class="cue-title"><span id="section-count" class="eyebrow"></span><span id="mode" class="version"></span></div><h2 id="section-name">Präsentation laden</h2><div class="transport-info"><span id="transport"></span><span id="position"></span></div><div class="previews"><figure><figcaption>Aktuelles Storyboard</figcaption><div class="preview"><img id="current" alt="Aktuelles Storyboard"></div></figure><figure><figcaption>Nächstes Storyboard</figcaption><div class="preview"><img id="upcoming" alt="Nächstes Storyboard"></div></figure></div><div class="image-buttons"><button data-live disabled data-action="image" data-delta="-1">← Bild zurück</button><button data-live disabled data-action="image" data-delta="1">Bild vor →</button></div><div class="cue-actions"><button id="pause" data-live disabled data-action="pause">Pause</button><button id="blackout" data-live disabled>Schwarzblende</button></div><button id="next" class="primary" data-live disabled data-action="next">WEITER →</button><small id="score-status">Musikbetrieb vorbereiten · Hörspieluhr simuliert · Lautstärke folgt</small></section>
-</main><script type="module" src="/remote.js"></script>
-</body></html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="theme-color" content="#181a18" />
+    <link rel="manifest" href="/app.webmanifest" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <title>Live Remote · STROMSCHLAG</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <h1>STROMSCHLAG LIVE</h1>
+        <span class="version">0.2 DEV</span>
+      </div>
+      <nav>
+        <a href="/setup">Musik vorbereiten</a
+        ><span id="connection" class="status">Verbinde…</span>
+      </nav>
+    </header>
+    <div id="notice" hidden></div>
+    <main class="remote">
+      <section class="music">
+        <div class="row" style="justify-content: space-between">
+          <span class="eyebrow">Stimmungsfeld</span
+          ><small id="music-info">Musikbetrieb vorbereiten</small>
+        </div>
+        <div class="field-wrap">
+          <div
+            id="field"
+            role="group"
+            aria-label="Stimmungsfeld. Ein Finger bewegt Färbung und Intensität. Zwei Finger verändern Unruhe."
+          >
+            <canvas id="geometry" aria-hidden="true"></canvas>
+            <div id="regions"></div>
+            <div id="performed-point" hidden></div>
+            <div id="ring"></div>
+            <div id="point"></div>
+            <span id="field-name"></span>
+          </div>
+        </div>
+        <div class="axes">
+          <span>← Färbung →</span><span>Intensität ↑</span>
+        </div>
+        <div class="music-controls">
+          <label
+            >DICHTE<input
+              id="density"
+              data-music
+              disabled
+              type="range"
+              min="0"
+              max="1"
+              step="0.01" /></label
+          ><label
+            >UNRUHE <span id="z-value"></span
+            ><input
+              id="z"
+              data-music
+              disabled
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+          /></label>
+        </div>
+        <div class="music-actions">
+          <button id="hold" data-music disabled>Harmonie halten</button
+          ><button id="alternative" data-music disabled>Alternative</button
+          ><button id="back" data-music disabled>Zurück</button>
+        </div>
+        <div class="selectors">
+          <label>Stil<select id="style" data-music disabled></select></label
+          ><label
+            >Custom-Feld<select id="custom-field" data-music disabled></select
+          ></label>
+        </div>
+        <div class="roles" id="roles" aria-label="Rollenaktivität"></div>
+        <details>
+          <summary class="muted">Alternative XY-Bedienung</summary>
+          <div class="row">
+            <label
+              >Färbung<input
+                data-music
+                disabled
+                id="x"
+                type="range"
+                min="0"
+                max="1"
+                step="0.01" /></label
+            ><label
+              >Intensität<input
+                data-music
+                disabled
+                id="y"
+                type="range"
+                min="0"
+                max="1"
+                step="0.01"
+            /></label>
+          </div>
+        </details>
+      </section>
+      <section class="cue panel">
+        <div class="cue-title">
+          <span id="section-count" class="eyebrow"></span
+          ><span id="mode" class="version"></span>
+        </div>
+        <h2 id="section-name">Präsentation laden</h2>
+        <div class="transport-info">
+          <span id="transport"></span><span id="position"></span>
+        </div>
+        <div class="previews">
+          <figure>
+            <figcaption>Aktuelles Storyboard</figcaption>
+            <div class="preview">
+              <img id="current" alt="Aktuelles Storyboard" />
+            </div>
+          </figure>
+          <figure>
+            <figcaption>Nächstes Storyboard</figcaption>
+            <div class="preview">
+              <img id="upcoming" alt="Nächstes Storyboard" />
+            </div>
+          </figure>
+        </div>
+        <div class="image-buttons">
+          <button data-live disabled data-action="image" data-delta="-1">
+            ← Bild zurück</button
+          ><button data-live disabled data-action="image" data-delta="1">
+            Bild vor →
+          </button>
+        </div>
+        <div class="cue-actions">
+          <button id="pause" data-live disabled data-action="pause">
+            Pause</button
+          ><button id="blackout" data-live disabled>Schwarzblende</button>
+        </div>
+        <button id="next" class="primary" data-live disabled data-action="next">
+          WEITER →</button
+        ><small id="score-status"
+          >Musikbetrieb vorbereiten · Hörspieluhr simuliert · Lautstärke
+          folgt</small
+        >
+      </section>
+    </main>
+    <script type="module" src="/remote.js"></script>
+  </body>
+</html>

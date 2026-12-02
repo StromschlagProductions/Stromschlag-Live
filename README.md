@@ -1,70 +1,48 @@
-# STROMSCHLAG LIVE · 0.1 DEV
+# STROMSCHLAG LIVE · 0.2 DEV
 
-Funktionsfähiger Entwicklungsprototyp für lokale Hörspielpräsentationen mit Storyboards und musikalischer Live-Steuerung. Die musikalischen Werte und der Hörspieltransport sind simuliert. Einsatzplanung für das Burgmuseum im März 2027. Die Anwendung ist für wechselnde Präsentationen ausgelegt.
+Lokale Hörspielpräsentation mit Storyboards und bidirektionaler STROMSCORE-4.0-Steuerung. Der Live Server verbindet Windows, iPad-Remote, Storyboard Player und Cue Editor. Das Protokoll `stromscore.live/1` entspricht dem Partnerstand `74e7db5` auf `develop/stromscore-4.0`. Der Node-Testclient des Partners ist unverändert eingebunden.
 
-## Windows in wenigen Schritten
+[Portables Windows-x64-Testpaket herunterladen](https://github.com/StromschlagProductions/Stromschlag-Live/blob/dev/stromscore-0.2/downloads/STROMSCHLAG-LIVE-0.2-DEV-Windows-x64.zip?raw=true). Das ZIP enthält Node.js und beide Laufzeitbibliotheken. Es benötigt während des Betriebs keine Internetverbindung und keine Entwicklungsumgebung.
 
-1. [Portables Windows-x64-ZIP herunterladen](https://github.com/StromschlagProductions/Stromschlag-Live/blob/dev/prototype-0.1/downloads/STROMSCHLAG-LIVE-0.1-DEV-Windows-x64.zip?raw=true).
-2. ZIP vollständig in einen beschreibbaren Ordner entpacken, beispielsweise `Dokumente\StromschlagLive`. Enthaltene Ordner zusammenlassen. Node.js und beide Laufzeitbibliotheken sind enthalten.
-3. `Start-Lokal.cmd` doppelklicken. Die Startseite öffnet sich unter `http://localhost:3000`. Falls der Browser schneller als der Server startet, Seite neu laden.
-4. Cue Editor öffnen. Die mitgelieferte Demonstration öffnen oder eine eigene Präsentation anlegen. Mit „Speichern & ausprobieren“ startet Abschnitt 1 in der Remote.
-5. Das Konsolenfenster geöffnet lassen. Mit Strg+C den Server beenden. Vorher im Editor speichern.
+1. ZIP vollständig in einen beschreibbaren Ordner entpacken, beispielsweise `Dokumente\StromschlagLive`. Ordner zusammenlassen. Bei einem Update den vorhandenen Ordner `data/` sichern und in die neue Paketkopie übernehmen.
+2. STROMSCORE 4.0 DEV auf demselben Windows-Rechner öffnen. In der gewünschten Instanz unter **MIDI / CC → STROMSCHLAG LIVE zulassen** die Freigabe einschalten. **LIVE-Verbindungsdaten …** zeigt ihre Kennung.
+3. `Start-Lokal.cmd` doppelklicken. Auf `http://localhost:3000` den Bereich **Musik vorbereiten** öffnen, Liste aktualisieren, die Kennung abgleichen und ausdrücklich zuordnen. Auch eine einzelne Instanz muss ausgewählt werden. Die Auswahl gilt für den laufenden LIVE-Server.
+4. Cue Editor öffnen, die Demonstration oder ein eigenes Projekt vorbereiten und **Speichern & ausprobieren** wählen. Dann die Live Remote bedienen. Das Konsolenfenster bleibt geöffnet. Strg+C beendet den Server.
 
-Windows 11 x64 ist das Zielsystem. Das ZIP wurde unter Linux erstellt und auf Vollständigkeit geprüft. Ein tatsächlicher Windows-Start und ein iPad-Hardwaretest stehen für die praktische Abnahme aus. ARM-Windows ist kein geprüftes Ziel.
+Für eine eigenständige Demonstration kann unter **Musik vorbereiten** die **Simulation ausdrücklich eingeschaltet** werden. Nach Serverstart ist zunächst kein Musikbetrieb zugeordnet. Im realen Betrieb gibt es keinen automatischen Simulatorfallback. Ein Pluginneustart oder erneutes Einschalten der Freigabe erzeugt eine neue Kennung und erfordert eine neue Zuordnung.
 
-## iPad im privaten WLAN
+Für das iPad Windows und iPad mit dem privaten TP-Link-Reiserouter verbinden. Einen laufenden lokalen Server zuerst beenden, dann `Start-WLAN.cmd` öffnen und die Netzwerkfreigabe bestätigen. Windows-Firewallzugriff für `runtime\node.exe` ausschließlich im privaten Netzwerk erlauben. Bei Bedarf die Client-/AP-Isolation des privaten Routers deaktivieren. Den vollständigen iPad-Link aus der Konsole in Safari öffnen. Er enthält den eigenen LAN-Zugangsschlüssel von LIVE. Dieser unterscheidet sich vom lokalen Plugin-Token. Über Teilen → Zum Home-Bildschirm kann die Remote hinzugefügt werden. Das eigenständige Fenster über lokales HTTP ist von iPadOS abhängig. Safari bleibt verfügbar.
 
-Windows-Rechner und iPad mit dem TP-Link-Reiserouter verbinden. Falls der Router eine Client-/AP-Isolation verwendet, diese für das private Veranstaltungsnetz ausschalten. Internet wird während des Betriebs nicht benötigt.
+`Start-Lokal.cmd` bindet nur an Loopback, `Start-WLAN.cmd` an lokale Netzwerkschnittstellen. Das WLAN muss vertrauenswürdig sein. Lokales HTTP ist unverschlüsselt, und jeder mit dem LIVE-Schlüssel hat Bedien-/Editorzugriff. Bilddateien sind im freigegebenen Netz lesbar. Keine Router-Portweiterleitung oder öffentliche Internetfreigabe einrichten. Der Plugin-TCP-Endpunkt bleibt ausschließlich auf `127.0.0.1`. Sein Token wird ausschließlich vom lokalen Server gelesen und erscheint weder im Browser noch in Projekten oder Logs.
 
-1. Einen laufenden lokalen Server beenden. `Start-WLAN.cmd` öffnen und die lokale Netzwerkfreigabe mit J bestätigen.
-2. In der Windows-Firewall gegebenenfalls den Zugriff für die enthaltene `runtime\node.exe` ausschließlich im privaten Netzwerk erlauben. Das WLAN-Profil muss als privat eingestuft sein. Keine Portweiterleitung, öffentliche Freigabe oder Cloud-Anbindung einrichten.
-3. Den vollständigen in der Konsole angezeigten iPad-Link in Safari öffnen. Er enthält IP-Adresse, Port 3000 und Zugangsschlüssel. Den Link vertraulich behandeln. Der Schlüssel wird lokal in `data/access.key` gespeichert. Nach Löschen dieser Datei und Serverneustart sind alte Links ungültig.
-4. Safari im Querformat verwenden. Über Teilen → Zum Home-Bildschirm kann die Remote hinzugefügt werden. Die Unterstützung des eigenständigen Fensters über lokales HTTP hängt von iPadOS ab. Safari bleibt der verfügbare Bedienweg. Der Schlüssel wird im jeweiligen Browser gespeichert. Bei fehlendem Zugang erneut den vollständigen Link öffnen.
+Die Remote zeigt das quadratische Stimmungsfeld vorrangig. Ein Finger steuert Färbung und Intensität. Zwei Finger verändern die Unruhe bei gehaltener XY-Position. Nach dem Fingerwechsel setzt die Bewegung ohne Positionssprung fort. Unruhe ist zusätzlich direkt regelbar. DICHTE ist ein eigenständiger Parameter. HARMONIE HALTEN, ALTERNATIVE und ZURÜCK verwenden die vorhandenen Pluginfunktionen. Stilnamen und persönliche Feldlisten stammen vom Plugin. Eine Feldwahl schaltet den Stil nicht automatisch auf CUSTOM um. Dafür CUSTOM ausdrücklich im Stilmenü wählen.
 
-Der Server bindet mit `Start-Lokal.cmd` nur an Loopback, mit `Start-WLAN.cmd` an alle lokalen Netzwerkschnittstellen. Das private WLAN muss vertrauenswürdig sein. Lokales HTTP ist unverschlüsselt. Jeder mit dem Schlüssel hat Bedien- und Editorzugriff. Bilddateien sind innerhalb des freigegebenen Netzes lesbar. Client-Trennung und TLS sind spätere Bühnenhärtungen.
+Bei CUSTOM stammen alle Punkte, Namen, Positionen und Polygonkanten aus dem Plugin. LIVE berechnet keine eigenen Einflussbereiche. Der ausgefüllte Punkt zeigt die aktuellen Bedienwerte, der kleine dunkle Punkt die zuletzt frisch beobachtete klingende Position. Angefragte und übernommene Spielart werden getrennt angezeigt. Kurze Rollenereignisse blitzen anhand echter Anschlagszähler auf. Fehlende oder seit mehr als 1,5 Sekunden unveränderte Audioaufnahmen werden als unbeobachtet beziehungsweise veraltet gekennzeichnet. Die Rollenanzeige wird dabei gedimmt. LIVE schreibt keine eigene Musikuhr fort.
 
-## Bedienung während der Präsentation
+Lokale Pluginänderungen, MIDI und DAW-Automation aktualisieren die Remote. Empfangene Zustände erzeugen keine Schreibbefehle. Bei Verbindungsverlust werden Musikbedienelemente gesperrt. Die ausdrücklich gewählte Kennung wird neu gesucht und mit neuer Sitzung authentifiziert. Ausstehende Befehle werden verworfen und nicht wiederholt. Ein fehlgeschlagener Feldwechsel verlangt eine erneute bewusste Auswahl aus der aktuellen Bibliotheksrevision. Storyboards und Präsentationssteuerung arbeiten unabhängig weiter.
 
-- Ein Finger im Stimmungsfeld steuert Färbung und Intensität. Zwei Finger verändern durch Spreizen/Zusammenziehen die Unruhe bei gehaltener XY-Position. Nach dem Fingerwechsel wird die Bewegung ohne Positionssprung fortgesetzt. Unruhe ist außerdem direkt am Regler einstellbar. Unter „Alternative XY-Bedienung“ stehen zwei weitere Regler bereit.
-- PRÄSENZ steuert die simulierte Dichte. LAUTSTÄRKE ist ein eigenständiger simulierter Pegelwert. Spielart, Tonart und neun Rollen werden vom Simulator zurückgemeldet.
-- „Bild vor/zurück“ navigiert innerhalb des Abschnitts. WEITER wechselt zum nächsten Programmabschnitt. Im letzten Abschnitt beendet ABSCHLIESSEN die Präsentation.
-- Leertaste entspricht WEITER, Pfeiltasten wechseln Bilder. Gedrückthalten löst keine Wiederholung aus. Textfelder behalten ihre normale Tastaturbedienung.
-- Pause hält die gemeinsame Uhr an. Fortsetzen setzt sie synchron fort. Ein beendeter Hörspielabschnitt wartet auf WEITER. Nur ausdrücklich aktivierte automatische Übergänge wechseln selbstständig.
-- Freie Erzählungen laufen unbegrenzt. Der nächste Abschnitt startet immer mit seinem definierten Startbild. Schwarzblende wirkt unabhängig vom Abschnitt und bleibt bis zur Freigabe aktiv.
-- Bei Verbindungsverlust werden Steuerungen gesperrt. Wiederverbindung lädt den aktuellen vollständigen Zustand. Befehle werden während der Unterbrechung verworfen und nachher nicht nachgesendet. Server und Player arbeiten weiter.
+LAUTSTÄRKE, Studio-One-Mixersteuerung und echter DAW-/Hörspieltransport gehören zum Folgepaket. In 0.2 gibt es dafür keine wirksamen Bedienelemente. Die Präsentationsuhr bleibt simuliert und ist entsprechend beschriftet. Der Server hostet weder VSTs noch eine eigene Audioengine.
 
-## Storyboards auf dem zweiten Bildschirm
+Windows für den Publikumsbildschirm auf **Desktop erweitern** stellen. Den Link **Player** aus Startseite oder Editor in einem eigenen Browserfenster öffnen, auf den zweiten Bildschirm ziehen und mit F11 auf Vollbild stellen. Alternativ F oder Doppelklick für Player-Vollbild, Escape zum Verlassen. Der Player enthält keine sichtbaren Bedienfunktionen, erhält das Seitenverhältnis und zeigt fehlende Bilder schwarz. Überblendung 0 erzeugt harte Schnitte. Nächste Bilder werden vorgeladen. Ein iPad-Ausfall beeinflusst den Player nicht.
 
-HDMI-/Zweitbildschirm unter Windows als erweiterten Desktop konfigurieren. Den Link „Player“ in einem eigenen Browserfenster öffnen, dieses auf den Publikumsbildschirm ziehen und mit F11 den Browser-Vollbildmodus aktivieren. Alternativ F oder Doppelklick für den Player-Vollbildmodus. Escape beziehungsweise F11 beendet Vollbild.
+Im Cue Editor können Präsentationen erstellt, Bilder importiert und Abschnitte sowie Bildfolgen sortiert werden. JPEG, PNG und WebP werden unterstützt. Start- und Endbilder, optionale Bildzeitpunkte, Überblendungen und ausdrücklich aktivierte automatische Übergänge sind bearbeitbar. Bildwechsel und WEITER bleiben getrennte Aktionen. Leertaste entspricht WEITER, Pfeiltasten wechseln Bilder. Textfelder behalten normale Tastaturbedienung.
 
-Der Player enthält keine sichtbare Bedienung. Bilder behalten ihr Seitenverhältnis. Nicht belegte Bereiche und fehlende Bilder sind schwarz. Überblendung 0 erzeugt harte Schnitte. Nächste Bilder werden vorgeladen. Das zuletzt geladene Bild bleibt bei einer Player-Netzwerkunterbrechung sichtbar. iPad-Unterbrechungen beeinflussen den Player nicht.
+Feste Abschnitte folgen der gemeinsamen pausierbaren Uhr und warten am Ende auf Freigabe. Freie Erzählungen laufen unbegrenzt. Jeder neue Abschnitt beginnt unabhängig vom zuvor gezeigten Bild mit seinem Startbild. Schwarzblende bleibt bis zur Freigabe aktiv. Editoränderungen werden erst beim erneuten Ausprobieren in die laufende Präsentation übernommen.
 
-## Cue Editor und portable Projekte
+Speichern legt Projekte unter `data/projects/` ab. **Portables ZIP exportieren** bündelt das Projekt mit relativen Medienpfaden. **Projekt-ZIP importieren** öffnet eine neue lokale Kopie. Bestehende 0.1-Projekte bleiben mit Formatversion 1 lesbar. Netzwerkzuordnung und Plugin-Token sind kein Bestandteil des Projekts. Uploads sind auf 64 MiB begrenzt, entpackte Projekte auf 256 MiB. Bei parallelem Speichern schützt ein Konflikthinweis vor Überschreiben. Der Serverneustart lädt ein gespeichertes Projekt pausiert bei Abschnitt 1. Die laufende Transportposition wird nicht wiederhergestellt.
 
-Der Editor unter `/editor` erstellt Projekte, importiert JPEG/PNG/WebP und verwaltet geordnete Abschnitte und Bildfolgen. Für jedes Bild kann eine optionale Uhrzeit in Sekunden eingetragen werden. Start und Ende sind unabhängig auswählbar. Das Startbild gilt bei Position 0, weitere zeitgesteuerte Cues werden beim Überschreiten ihrer Zeit aktiviert. Mehrere Cues zum gleichen Zeitpunkt werden in Bildreihenfolge ausgewertet. Das Endbild eines Hörspielabschnitts gilt bei dessen Ende. Manuelle Bildwechsel bleiben bis zum nächsten überschrittenen Cue erhalten.
-
-Nach „Speichern“ bleibt das Projekt auf diesem Rechner. „Portables ZIP exportieren“ speichert vorher und bündelt Projekt sowie alle verwendeten Medien. „Projekt-ZIP importieren“ erzeugt eine neue lokale Kopie. Fehlende Medien verhindern einen vollständigen Export und werden im Player schwarz dargestellt. Die ZIP-Datei kann auf einen anderen Rechner übertragen und dort importiert werden. Einzelne Uploads und ZIP-Importe sind auf 64 MiB begrenzt, entpackte Projekte auf 256 MiB.
-
-Editoränderungen beeinflussen die laufende Präsentation erst beim erneuten Ausprobieren. Gleichzeitiges Überschreiben durch einen zweiten Editor wird mit einem Konflikthinweis verhindert. Vor dem erneuten Öffnen eigene Änderungen abgleichen. Eine automatische Zusammenführung gibt es in 0.1 DEV noch nicht.
-
-Alle Benutzerdaten befinden sich in `data/`. Diesen Ordner bei Updates sichern. Beim Serverneustart wird ein gespeichertes Projekt pausiert bei Abschnitt 1 geladen. Eine laufende Sitzung wird nicht über einen Serverneustart fortgesetzt.
-
-## Entwicklung und Architektur
-
-Node.js 24 LTS, Standardbibliothek für HTTP/Dateien, `ws` für WebSockets und `fflate` für portable ZIP-Projekte. Kein Frontend-Build und keine externen Laufzeitrequests. Browser verwenden lokale HTML-, CSS- und JavaScript-Dateien mit Systemschriften. Die Windows-Laufzeit wird beim Paketbau von nodejs.org geladen und gegen deren SHA256-Liste geprüft. Abhängigkeiten sind exakt im Lockfile festgelegt. Lizenztexte der Abhängigkeiten und der Node-Laufzeit liegen im Paket.
-
-Die vier Komponenten sind funktional getrennt. `src/server.js` ist die Zustandsquelle, `public/remote.*` die Touch-Remote, `public/player.*` der Publikumsclient und `public/editor.*` der Cue Editor. `src/model.js` verwaltet die monotone Präsentationsuhr, `src/store.js` die Projektablage und `src/simulator.js` die austauschbare Musiksteuerungsgrenze. Ein reales STROMSCORE-Protokoll wird erst gemeinsam mit dessen Entwicklung festgelegt.
+Für Entwicklung wird Node.js 24 LTS verwendet. HTTP und Dateien nutzen die Standardbibliothek, `ws` übernimmt Browser-WebSockets und `fflate` das ZIP-Format. Die Browserassets und Systemschriften sind vollständig lokal. Der Windows-Paketbau prüft die offizielle Node-Laufzeit gegen deren SHA256-Liste. Lizenztexte liegen im Paket.
 
 ```sh
-npm ci
+npm ci --cache /tmp/stromschlag-npm-cache
 npm start
-# Optional für das private lokale Netzwerk
-node src/server.js --lan
 npm test
 npm run test:browser
+# Separat gebautes originales Partner-Prüfprogramm und Display vorausgesetzt
+STROMSCORE_PROCESSOR=/pfad/ProcessorTests npm run test:processor
 npm run package:windows
 ```
 
-Für Browserprüfungen wird lokal installiertes Chromium verwendet (`CHROMIUM_PATH` überschreibt den Standardpfad `/usr/bin/chromium`). Tests starten einen eigenen Server und temporäre Daten auf Port 3101. `PORT` und `STROMSCHLAG_DATA` überschreiben Serverport und Datenverzeichnis. Für den ZIP-Bau werden Python 3, Internetzugriff zum offiziellen Node-Download und installierte npm-Abhängigkeiten benötigt. Betrieb des fertigen Pakets benötigt das nicht.
+Browserprüfungen benötigen Chromium (`CHROMIUM_PATH`, Standard `/usr/bin/chromium`). Sie verwenden eigene Server, temporäre Daten und Ports 3101/3102/3105. Die Prozessorprüfung verwendet Port 3106. `PORT` und `STROMSCHLAG_DATA` überschreiben Serverport und Datenverzeichnis. `STROMSCORE_LIVE_DIRECTORY` wählt bei Entwicklung ein abweichendes lokales Deskriptorverzeichnis. Unter Windows wird automatisch `%APPDATA%\Stromschlag Audio\STROMSCORE\live` verwendet. Nur bei Bedarf `node src/server.js --lan` zur lokalen WLAN-Freigabe verwenden.
 
-Details stehen in [Masterplan](docs/MASTERPLAN.md), [Projektformat](docs/PROJEKTFORMAT.md) und [Testbericht](docs/TESTBERICHT.md). Nach 0.1 DEV folgt die gemeinsame praktische Abnahme und ein Entwicklungsstopp bis zur Freigabe weiterer Arbeiten.
+[Gemeinsamer Betrieb mit STROMSCORE](docs/STROMSCORE-BETRIEB.md), [Testbericht](docs/TESTBERICHT.md), [Projektformat](docs/PROJEKTFORMAT.md) und [Masterplan](docs/MASTERPLAN.md) beschreiben Details. Die echte Linux-Prozessorprüfung ist von der noch offenen Windows-/Studio-One-/iPad-Hardwareabnahme getrennt. Nach Übergabe von 0.2 DEV gilt Entwicklungsstopp zur gemeinsamen praktischen Abnahme.

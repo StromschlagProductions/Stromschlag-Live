@@ -1,49 +1,21 @@
-# Testbericht · 0.1 DEV
+# Testbericht · STROMSCHLAG LIVE 0.2 DEV
 
-Stand 1. Dezember 2026. Ausgeführt auf Linux mit Node.js 24.22.3 und lokalem Chromium über Playwright 1.57.0. Kein tatsächlicher Windows- oder iPad-Hardwaretest wurde durchgeführt.
+Stand 2. Dezember 2026. Grundlage LIVE `3a24b6b`, Partner `74e7db503e8e15f3deabb09c9f572d7155519e1f`. Linux, Node.js 24.22.3, Chromium mit Playwright 1.57.0. Die Partnerdokumentation, beide vollständigen Zustandsbeispiele und der unveränderte Node-Testclient wurden verwendet. Windows-, Studio-One- und iPad-Hardwareabnahme stehen aus.
 
-## Automatisierte Ergebnisse
+`npm test` führt acht Tests aus, alle bestanden. Sechs erhaltene Prüfungen decken Projektformat, Medienimport, portablen ZIP-Rundlauf, freie/feste Abschnitte, Startbilder, Uhrpause, Endfreigabe, optionale Cues, wiederholte Befehle und Fingerwechsel ab. Zwei zusätzliche Adaptergruppen verwenden TCP-Prüfgegenstellen mit den echten aufgezeichneten Partnerzuständen. Sie prüfen explizite Instanzwahl, Authentifizierung, getrennte Instanzen, unveränderte Geometrie, erlaubte Parameter, fehlende Token/Pfade in Browserdaten, externe Werte ohne Echo, Bibliotheksrevisionen, Frische und neue Verbindung ohne Replay. Die Prüfgegenstellen erzeugen keine echte Pluginmusik.
 
-`npm test` führt sechs Tests aus, alle bestanden. Geprüft werden freie/feste Abschnitte, unbegrenzte Live-Dauer, Startbilder, Uhrpause/Fortsetzung, Warten am Abschnittsende, optionale Live-Cues, automatische Übergänge, wiederholte und veraltete Befehle, Projektvalidierung, Bildimport, Speichern/Laden, portable ZIP-Rundläufe und die Gestenberechnung beim Fingerwechsel.
+`npm run test:browser` führt die 14 bisherigen Browserprüfungen und einen zusätzlichen umfangreichen Musik-Browserablauf aus. Alle bestanden. Der bestehende Ablauf prüft unter anderem Präsentation, Pause/Fortsetzen, Storyboards, Schwarzblende, Überblendungsdauer, Editor-ZIP-Rundlauf, Mehrclient-Synchronisation, wiederholtes WEITER und Unterbrechung der Remote-Verbindung. Simulation wird dafür ausdrücklich gewählt. Die Chromium-CDP-Touchsimulation prüft Einfingerbewegung, Zweifinger-Unruhe und positionsstabilen Fingerwechsel.
 
-`npm run test:browser` führt 14 funktionale Prüfungen aus, alle bestanden. Die Prüfung verwendet einen eigenen Server und temporäre Daten.
+Der zusätzliche Musikablauf verwendet den tatsächlichen LIVE-Adapter gegen eine ausdrücklich als solche bezeichnete TCP-Protokoll-Prüfgegenstelle. Zwei Instanzen müssen explizit ausgewählt werden. Geprüft werden originale Punktpositionen und ein Polygon-Innenpixel, fehlende Simulatorregionen im realen Custom-Modus, fehlender Lautstärkeregler, Dichte/Hold, Alternative/Zurück, Stil-/Feldwahl, externe Zustände ohne Echo, Anschlagszähler, ausstehende Übernahme, veraltete Hostbeobachtung und Reconnect ohne Befehlswiederholung. Präsentationssteuerung bleibt während des Musikabbruchs verfügbar. Die Remote passt bei 1180 × 820, 1024 × 768 und 1366 × 768 ohne Scrollen. Mobil-Hochformat wurde im bestehenden Ablauf auf horizontales Scrollen geprüft.
 
-- Lokale Laufzeit ohne externe Requests, zwölf dynamische Regionen und neun Rollen.
-- iPad-Querformat 1180 × 820 ohne Scrollen.
-- Player zeigt Bild ohne Bedienelemente.
-- Mehrclient-Synchronisation musikalischer Werte.
-- Chromium-CDP-Touchsimulation mit einem und zwei Fingern. Z verändert sich, XY bleibt beim Fingerwechsel stabil.
-- Zeitgesteuerter Abschnitt und Uhrpause/Fortsetzung.
-- Schwarzblende und konfigurierte Überblendungsdauer im Player.
-- Zugangsschlüssel und Sperre fremder HTTP-Ursprünge.
-- 20 identische WEITER-Nachrichten ergeben einen Abschnittswechsel.
-- Remote-Netzwerkunterbrechung/Wiederverbindung bei erhaltenem Playerbild und Abschnitt.
-- Editor-Neuanlage, Bildimport, Reihenfolge, Startbild, Speichern/Laden und ZIP-Export/Import.
-- Fehlendes Startbild ergibt Schwarz.
-- Gleichzeitiger Editorzugriff führt zu erkanntem Speicherkonflikt.
-- Bildschirmgrößen 1024 × 768, 1366 × 768 und 390 × 844 ohne horizontales Scrollen. Querformate ohne vertikales Scrollen.
+`npm run test:processor` wurde zusätzlich gegen das originale, lokal gebaute `ProcessorTests` des Partnercommits ausgeführt und bestand. Der vollständige Weg LIVE-WebSocket → LIVE-Server/Adapter → unveränderter Partnerclient → tatsächlicher JUCE-Testprozessor wurde geprüft. Zwei tatsächliche Pluginprozessoren mit tatsächlichem Editor liefen in einem virtuellen Linux-Display. Dabei wurden XYZ, Dichte, Harmoniesperre, lokale APVTS-Parameteränderung, eingespeistes MIDI-CC, schnelle Gesten, vorerst unveränderte Audioübernahme bei unterbrochenen Callbacks, Frischeanzeige, Custom-Originalgeometrie, Feldrevisionsabwehr und tatsächliche Alternative-/Zurück-Übernahme geprüft. Die zweite Instanz blieb von der ersten Steuerung unberührt. Ein temporärer Loopback-TCP-Weiterleiter ermöglichte einen tatsächlichen Verbindungsabbruch und eine Wiederverbindung zu derselben Instanz ohne Befehls-Replay. Veraltete LIVE-Musiksitzungen wurden abgelehnt. Nach Abschalten des Pluginendpunkts blieben reale Musiksteuerung gesperrt und Präsentationswechsel weiterhin verfügbar.
 
-Es wurden keine JavaScript-Laufzeitfehler in der überwachten Remote registriert. Screenshots von Remote und Editor wurden zur visuellen Prüfung erzeugt. Die Modellprüfung verwendet eine kontrollierte Uhr und prüft das Verhalten unabhängig von realen Wartezeiten.
+Zusätzlich bestanden die neun Gruppen des unveränderten Partnerprogramms `Tests/live10.integration.mjs` gegen denselben echten Prozessoraufbau. Sie ergänzen insbesondere falsche Token/Instanzkennungen, echte GUI-Attachments, historische Feldherkunft, abgelaufene Befehle bei verzögertem Nachrichtenthread, Stop/Neustart/Seek und MIDI-Notenbilanz. Dies sind tatsächliche Linux-Prozessorprüfungen. Eingespeiste MIDI-Ereignisse sind kein Test eines physischen MIDI-Geräts.
 
-`npm audit --omit=dev` meldet zum Prüfzeitpunkt null bekannte Schwachstellen. Die Bibliotheken sind mit `ws` 8.23.1 und `fflate` 0.8.3 festgelegt.
+Für diesen Aufbau wurde CMake benutzerlokal installiert. Fehlende Linux-Header und Bibliotheken wurden aus signaturgeprüften offiziellen Debian-Paketindizes in ein temporäres Verzeichnis entpackt. `ProcessorTests` wurde als gezieltes Release-Ziel gebaut. Es gab keinen vollständigen Plugin-/CI-/Sanitizerzyklus. Das Partnerrepository und der eingebundene Partnerclient bleiben unverändert. Die Testlaufzeit und nativen Entwicklungsbibliotheken werden nicht in das Windows-Paket aufgenommen.
 
-## Grenzen der Prüfung
+Die Laufzeitabhängigkeiten bleiben `ws` 8.23.1 und `fflate` 0.8.3. `npm audit --omit=dev` meldet zum Prüfzeitpunkt null bekannte Schwachstellen. Das Windows-Paket enthält die gegen die offizielle SHA256-Datei geprüfte Node.js-24.23.0-x64-Laufzeit. ZIP-Struktur, CRC, Windows-PE-Kennung, Lizenzdateien und Übereinstimmung der enthaltenen Quellen werden geprüft. Die Windows-EXE wird in dieser Linux-Prüfumgebung nicht ausgeführt.
 
-Die Netzwerksimulation unterbindet externe Browserrequests und unterbricht die Remote-Verbindung. Eine echte Router-/Funkstörung wurde nicht erprobt. Das Testverfahren weist vollständig lokale Ressourcen nach, ersetzt jedoch keine vom Internet physisch getrennte Windows-/iPad-Probe.
+Die Browserprüfungen blockieren externe Laufzeitrequests. Eine vom Internet physisch getrennte Windows-/Router-/iPad-Probe steht aus. Die hör- und sichtbare Wirkung in Studio One, Safari-Multitouch, Home-Bildschirm, Windows-Firewall und HDMI-Vollbild müssen praktisch abgenommen werden. LAUTSTÄRKE, Studio-One-Mixer und echter Hörspieltransport sind Folgearbeiten. In 0.2 ist dafür ausschließlich die simulierte Präsentationsuhr vorhanden und entsprechend gekennzeichnet.
 
-Überblendungen wurden im DOM einschließlich Dauer und Schwarzblende geprüft. Visuelle Qualität auf dem Publikumsbildschirm, Safari-Multitouch, iPad-Home-Bildschirm, Windows-Firewall und Startdateien müssen praktisch abgenommen werden. In 0.1 DEV gibt es keine Audioausgabe und keine echte Verbindung zu STROMSCORE oder Studio One.
-
-Das portable Windows-ZIP enthält Node.js 24.23.0 x64, dessen Archiv beim Bau gegen die offizielle SHA256-Datei geprüft wird. Paketstruktur und PE-Dateisignatur der enthaltenen Windows-Laufzeit werden geprüft. Die Anwendung wird zusätzlich mit einer entpackten Kopie und der Linux-Node-Laufzeit gestartet. Die mitgelieferte node.exe wurde hier nicht ausgeführt.
-
-## Praktisches Abnahmeprotokoll
-
-1. ZIP auf Windows 11 entpacken und beide Startwege erproben.
-2. Mit iPad und Windows im privaten Reiserouter-WLAN verbinden. Internet trennen.
-3. Einfingerbewegung, Zweifingerspreizen, Fingerwechsel, Regler und WEITER im Querformat prüfen.
-4. Demo von Anfang bis Ende spielen. Im freien Abschnitt beliebig lange verweilen, zurückspringen und anschließend zum festen Abschnitt wechseln.
-5. Pause/Fortsetzen und Warten am Ende der festen Abschnitte beobachten.
-6. Zweitbildschirm mit F11 betreiben. Überblendung, harten Schnitt und Schwarzblende ansehen.
-7. iPad-WLAN kurz ausschalten und wieder einschalten. Windows-/Playerbedienung und den unveränderten Abschnitt prüfen.
-8. Eigenes Projekt exportieren, auf zweitem Rechner importieren und offline starten.
-
-Die praktische Abnahme bleibt offen. Nach Übergabe erfolgt der vereinbarte Entwicklungsstopp.
+Nach Übergabe gilt der vereinbarte Entwicklungsstopp zur gemeinsamen praktischen Abnahme.
