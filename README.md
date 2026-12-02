@@ -1,8 +1,8 @@
-# STROMSCHLAG LIVE · 0.2 DEV
+# STROMSCHLAG LIVE · 0.3 DEV
 
 Lokale Hörspielpräsentation mit Storyboards und bidirektionaler STROMSCORE-4.0-Steuerung. Der Live Server verbindet Windows, iPad-Remote, Storyboard Player und Cue Editor. Das Protokoll `stromscore.live/1` entspricht dem Partnerstand `74e7db5` auf `develop/stromscore-4.0`. Der Node-Testclient des Partners ist unverändert eingebunden.
 
-[Portables Windows-x64-Testpaket herunterladen](https://github.com/StromschlagProductions/Stromschlag-Live/blob/dev/stromscore-0.2/downloads/STROMSCHLAG-LIVE-0.2-DEV-Windows-x64.zip?raw=true). Das ZIP enthält Node.js und beide Laufzeitbibliotheken. Es benötigt während des Betriebs keine Internetverbindung und keine Entwicklungsumgebung.
+[Portables Windows-x64-Testpaket herunterladen](https://github.com/StromschlagProductions/Stromschlag-Live/blob/dev/studio-one-0.3/downloads/STROMSCHLAG-LIVE-0.3-DEV-Windows-x64.zip?raw=true). Das ZIP enthält Node.js und beide Laufzeitbibliotheken. Es benötigt während des Betriebs keine Internetverbindung und keine Entwicklungsumgebung.
 
 1. ZIP vollständig in einen beschreibbaren Ordner entpacken, beispielsweise `Dokumente\StromschlagLive`. Ordner zusammenlassen. Bei einem Update den vorhandenen Ordner `data/` sichern und in die neue Paketkopie übernehmen.
 2. STROMSCORE 4.0 DEV auf demselben Windows-Rechner öffnen. In der gewünschten Instanz unter **MIDI / CC → STROMSCHLAG LIVE zulassen** die Freigabe einschalten. **LIVE-Verbindungsdaten …** zeigt ihre Kennung.
@@ -21,7 +21,7 @@ Bei CUSTOM stammen alle Punkte, Namen, Positionen und Polygonkanten aus dem Plug
 
 Lokale Pluginänderungen, MIDI und DAW-Automation aktualisieren die Remote. Empfangene Zustände erzeugen keine Schreibbefehle. Bei Verbindungsverlust werden Musikbedienelemente gesperrt. Die ausdrücklich gewählte Kennung wird neu gesucht und mit neuer Sitzung authentifiziert. Ausstehende Befehle werden verworfen und nicht wiederholt. Ein fehlgeschlagener Feldwechsel verlangt eine erneute bewusste Auswahl aus der aktuellen Bibliotheksrevision. Storyboards und Präsentationssteuerung arbeiten unabhängig weiter.
 
-LAUTSTÄRKE, Studio-One-Mixersteuerung und echter DAW-/Hörspieltransport gehören zum Folgepaket. In 0.2 gibt es dafür keine wirksamen Bedienelemente. Die Präsentationsuhr bleibt simuliert und ist entsprechend beschriftet. Der Server hostet weder VSTs noch eine eigene Audioengine.
+0.3 ergänzt einen Studio-One-Surface-Prüfadapter für Windows. Er enthält Transport, absolute Cue-Positionen, rückgemeldete Positionen und einen getrennten Score-Fader. Seine tatsächliche Studio-One-8-Verträglichkeit ist noch unbestätigt. Insbesondere die Sekundenabbildung des Cursorparameters muss geprüft werden. Der Prüfbetrieb wird in der Vorbereitung bewusst freigegeben. Standard bleibt die klar bezeichnete simulierte Präsentationsuhr. Es gibt keinen automatischen Rückfall aus dem realen Adaptermodus in eine simulierte Uhr. Der Server hostet weder VSTs noch eine eigene Audioengine. [Einrichtung und erster vollständiger Ablauf](docs/STUDIO-ONE-EINRICHTUNG.md) und [Untersuchung, Belege und Grenzen](docs/STUDIO-ONE-ANBINDUNG.md) beschreiben den konkreten Machbarkeitstest.
 
 Windows für den Publikumsbildschirm auf **Desktop erweitern** stellen. Den Link **Player** aus Startseite oder Editor in einem eigenen Browserfenster öffnen, auf den zweiten Bildschirm ziehen und mit F11 auf Vollbild stellen. Alternativ F oder Doppelklick für Player-Vollbild, Escape zum Verlassen. Der Player enthält keine sichtbaren Bedienfunktionen, erhält das Seitenverhältnis und zeigt fehlende Bilder schwarz. Überblendung 0 erzeugt harte Schnitte. Nächste Bilder werden vorgeladen. Ein iPad-Ausfall beeinflusst den Player nicht.
 
@@ -31,7 +31,7 @@ Feste Abschnitte folgen der gemeinsamen pausierbaren Uhr und warten am Ende auf 
 
 Speichern legt Projekte unter `data/projects/` ab. **Portables ZIP exportieren** bündelt das Projekt mit relativen Medienpfaden. **Projekt-ZIP importieren** öffnet eine neue lokale Kopie. Bestehende 0.1-Projekte bleiben mit Formatversion 1 lesbar. Netzwerkzuordnung und Plugin-Token sind kein Bestandteil des Projekts. Uploads sind auf 64 MiB begrenzt, entpackte Projekte auf 256 MiB. Bei parallelem Speichern schützt ein Konflikthinweis vor Überschreiben. Der Serverneustart lädt ein gespeichertes Projekt pausiert bei Abschnitt 1. Die laufende Transportposition wird nicht wiederhergestellt.
 
-Für Entwicklung wird Node.js 24 LTS verwendet. HTTP und Dateien nutzen die Standardbibliothek, `ws` übernimmt Browser-WebSockets und `fflate` das ZIP-Format. Die Browserassets und Systemschriften sind vollständig lokal. Der Windows-Paketbau prüft die offizielle Node-Laufzeit gegen deren SHA256-Liste. Lizenztexte liegen im Paket.
+Für Entwicklung im Git-Checkout wird Node.js 24 LTS verwendet. HTTP und Dateien nutzen die Standardbibliothek, `ws` übernimmt Browser-WebSockets und `fflate` das ZIP-Format. Die Browserassets und Systemschriften sind vollständig lokal. Der Windows-Paketbau prüft die offizielle Node-Laufzeit gegen deren SHA256-Liste. Lizenztexte liegen im Paket.
 
 ```sh
 npm ci --cache /tmp/stromschlag-npm-cache
@@ -43,6 +43,8 @@ STROMSCORE_PROCESSOR=/pfad/ProcessorTests npm run test:processor
 npm run package:windows
 ```
 
-Browserprüfungen benötigen Chromium (`CHROMIUM_PATH`, Standard `/usr/bin/chromium`). Sie verwenden eigene Server, temporäre Daten und Ports 3101/3102/3105. Die Prozessorprüfung verwendet Port 3106. `PORT` und `STROMSCHLAG_DATA` überschreiben Serverport und Datenverzeichnis. `STROMSCORE_LIVE_DIRECTORY` wählt bei Entwicklung ein abweichendes lokales Deskriptorverzeichnis. Unter Windows wird automatisch `%APPDATA%\Stromschlag Audio\STROMSCORE\live` verwendet. Nur bei Bedarf `node src/server.js --lan` zur lokalen WLAN-Freigabe verwenden.
+Browserprüfungen benötigen Chromium (`CHROMIUM_PATH`, Standard `/usr/bin/chromium`). Sie verwenden eigene Server, temporäre Daten und Ports 3101/3102/3105/3108. Die Prozessorprüfung verwendet Port 3106. `PORT` und `STROMSCHLAG_DATA` überschreiben Serverport und Datenverzeichnis. `STROMSCORE_LIVE_DIRECTORY` wählt bei Entwicklung ein abweichendes lokales Deskriptorverzeichnis. Unter Windows wird automatisch `%APPDATA%\Stromschlag Audio\STROMSCORE\live` verwendet. Nur bei Bedarf `node src/server.js --lan` zur lokalen WLAN-Freigabe verwenden.
 
-[Gemeinsamer Betrieb mit STROMSCORE](docs/STROMSCORE-BETRIEB.md), [Testbericht](docs/TESTBERICHT.md), [Projektformat](docs/PROJEKTFORMAT.md) und [Masterplan](docs/MASTERPLAN.md) beschreiben Details. Die echte Linux-Prozessorprüfung ist von der noch offenen Windows-/Studio-One-/iPad-Hardwareabnahme getrennt. Nach Übergabe von 0.2 DEV gilt Entwicklungsstopp zur gemeinsamen praktischen Abnahme.
+[Gemeinsamer Betrieb mit STROMSCORE](docs/STROMSCORE-BETRIEB.md), [Testbericht](docs/TESTBERICHT.md), [Projektformat](docs/PROJEKTFORMAT.md) und [Masterplan](docs/MASTERPLAN.md) beschreiben Details. Die echte STROMSCORE-Linux-Prozessorprüfung aus Auftrag 02 ist von den DAW-Prüfgegenstellen und der offenen Windows-/Studio-One-/iPad-Hardwareabnahme getrennt. Nach Übergabe von 0.3 DEV gilt Entwicklungsstopp zur gemeinsamen praktischen Abnahme.
+
+Der Studio-One-Prüfadapter benötigt zusätzlich einen separat installierten virtuellen MIDI-Treiber und die mitgelieferte Surface unter `studio-one/`. Er verwendet Windows PowerShell/WinMM. Er wurde mit Prüfgegenstellen getestet. Die eingebettete C#-Brücke wurde unter Mono kompiliert und ihr x64-Strukturlayout geprüft. Windows-MIDI-I/O und Studio One wurden hier nicht ausgeführt. Die offiziellen Handbuchdomains waren in dieser Cloud blockiert. Ergänzungen der Netzwerkfreigabe sind als Entwurf gespeichert und benötigen Übernahme in den Umgebungseinstellungen.

@@ -105,9 +105,11 @@ function connect() {
       status.textContent = received
         ? "Unterbrochen · verbinde erneut…"
         : "Verbindung fehlt · Zugang prüfen";
-    document.querySelectorAll("[data-live], [data-music], [data-daw]").forEach((el) => {
-      el.disabled = true;
-    });
+    document
+      .querySelectorAll("[data-live], [data-music], [data-daw]")
+      .forEach((el) => {
+        el.disabled = true;
+      });
     setTimeout(connect, 1500);
   };
   socket.onerror = () => socket.close();

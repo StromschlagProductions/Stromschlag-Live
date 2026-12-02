@@ -200,9 +200,26 @@ try {
       current.music.performed.customIdentity === "0",
   );
   command("musicOp", { payload: { op: "alternative" } });
-  await waitFor(() => current.music.alternative.history > 0, 20000);
+  await waitFor(
+    () =>
+      current.music.alternative.history > 0 &&
+      current.music.alternative.backAvailable &&
+      !current.music.transition.alternativePending,
+    20000,
+  );
   command("musicOp", { payload: { op: "back" } });
-  await waitFor(() => current.music.alternative.history === 0, 20000);
+  try {
+    await waitFor(() => current.music.alternative.history === 0, 20000);
+  } catch {
+    throw new Error(
+      "Back-Prüfung ohne bestätigte Übernahme. " +
+        JSON.stringify({
+          alternative: current.music.alternative,
+          transition: current.music.transition,
+          errors,
+        }),
+    );
+  }
   const beforeReconnect = current.music.controlSession;
   for (const socket of proxySockets) socket.destroy();
   await waitFor(() => !current.music.connected);

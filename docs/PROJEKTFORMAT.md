@@ -34,3 +34,7 @@ Der Server sendet alle 100 ms einen vollständigen Snapshot, außerdem unmittelb
 Befehle tragen eine eindeutige ID, die Sitzung und den erwarteten Abschnitt. Die letzten 20000 IDs werden im laufenden Server dedupliziert. Veraltete Sitzungen werden abgelehnt. Ein WEITER aus einem inzwischen verlassenen Abschnitt wird verworfen. Es gibt keine Offline-Befehlswarteschlange. Bewusste neue WEITER-Aktionen nach Empfang des neuen Zustands wechseln erneut einen Abschnitt.
 
 Diese interne Browser-Server-Kommunikation legt das spätere STROMSCORE-Protokoll nicht fest.
+
+Seit 0.3 kann ein Abschnitt optional `dawStart` als nichtnegative Sekundenposition bis 86400 enthalten. Fehlend beziehungsweise `null` bleibt für ältere Projekte gültig. Im Surface-Prüfbetrieb müssen alle festen Abschnitte eine Startposition besitzen. Der Editor bietet ein Zahlenfeld und die Übernahme eines frisch beobachteten, freigegebenen DAW-Wertes. `studioOneRef` bleibt eine lesbare Notiz, beispielsweise für einen Marker. Eine Marker-Namensauflösung wird nicht behauptet.
+
+Im realen Adaptermodus folgt die Bildposition eines festen Abschnitts der tatsächlich empfangenen DAW-Position relativ zu `dawStart`. Die Surface meldet einen erreichten Cue-Abschluss gesondert, bevor der gemeinsame Erzähl-Loop weiterläuft. Das Endbild bleibt bis WEITER stehen. Eine unterbrochene Verbindung erzeugt keine Ersatz-Uhr. Die bisherige simulierte Uhr bleibt ausdrücklich gekennzeichnet als eigener Betriebsmodus verfügbar.

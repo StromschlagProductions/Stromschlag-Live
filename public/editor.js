@@ -107,8 +107,9 @@ function render() {
   $("#auto-next").checked = Boolean(item.autoNext);
   $("#auto-next").disabled = item.type === "live";
   $("#studio-ref").value = item.studioOneRef || "";
-  $('#daw-start').value=item.dawStart??'';$('#daw-start').disabled=item.type==='live';
-  $('#capture-daw').disabled=item.type==='live'||!state?.daw?.ready;
+  $("#daw-start").value = item.dawStart ?? "";
+  $("#daw-start").disabled = item.type === "live";
+  $("#capture-daw").disabled = item.type === "live" || !state?.daw?.ready;
   renderFrames();
 }
 function adjustFrames(operation) {
@@ -326,6 +327,22 @@ window.addEventListener(
 );
 boot();
 
-$('#daw-start').oninput=event=>{section().dawStart=event.target.value===''?null:Number(event.target.value);changed();};
-$('#capture-daw').onclick=()=>{if(!state?.daw?.ready){notice('Aktuelle DAW-Position fehlt.');return;}section().dawStart=state.daw.position;changed();render();};
-window.addEventListener('live-state',()=>{if(project)$('#capture-daw').disabled=section().type==='live'||!state?.daw?.ready;});
+$("#daw-start").oninput = (event) => {
+  section().dawStart =
+    event.target.value === "" ? null : Number(event.target.value);
+  changed();
+};
+$("#capture-daw").onclick = () => {
+  if (!state?.daw?.ready) {
+    notice("Aktuelle DAW-Position fehlt.");
+    return;
+  }
+  section().dawStart = state.daw.position;
+  changed();
+  render();
+};
+window.addEventListener("live-state", () => {
+  if (project)
+    $("#capture-daw").disabled =
+      section().type === "live" || !state?.daw?.ready;
+});

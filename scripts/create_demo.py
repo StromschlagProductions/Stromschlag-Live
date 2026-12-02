@@ -24,4 +24,6 @@ project = dict(version=1, name='Wege und Stimmen · Demonstration', sections=[
     section('story','Freie Erzählung','live',[(4,None),(5,None),(3,None)]),
     section('second','Die Entscheidung · Hörspiel','timed',[(2,None),(5,3),(6,7)],10,0),
     section('closing','Abschluss','live',[(6,None)])])
+project['sections'][1]['dawStart'] = 20
+project['sections'][3]['dawStart'] = 60
 (root / 'project.json').write_text(json.dumps(project, ensure_ascii=False, indent=2), encoding='utf-8')

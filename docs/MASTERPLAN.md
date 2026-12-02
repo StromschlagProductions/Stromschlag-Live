@@ -23,8 +23,8 @@ Diese praktische Abnahme steht aus. Die Browser-Simulation ersetzt sie nicht. Na
 ## Geplante Erweiterungen
 
 - Die bidirektionale STROMSCORE-Anbindung und originale Custom-Geometrie sind seit 0.2 DEV implementiert. Die Windows-/Studio-One-/iPad-Hardwareabnahme bleibt offen.
-- Studio-One-Transport, Szenensteuerung und echte Synchronisation mit Hörspielausschnitten. Die simulierte Uhr durch eine verlässliche Transportquelle ergänzen.
-- Score-Lautstärke in Studio One steuern. Dichte und Pegel weiterhin getrennt behandeln.
+- 0.3 enthält einen Studio-One-Surface-Prüfadapter für Song-Transport, absolute Cue-Positionen und Score-Fader. Seine Pro-8-Verträglichkeit sowie die Sekundenabbildung und Loopreaktion bleiben praktisch zu prüfen. Show-Page-Steuerung ist offen.
+- Score-Fader im 0.3-Prüfadapter an einer ausdrücklich zugeordneten Leiste prüfen. Namensbasierte Zuordnung, Rückmeldung und ausschließliches Score-Routing am Zielrechner abnehmen. Dichte und Pegel bleiben getrennt.
 - MIDI-Controller und Fußtaster als zusätzliche Eingabewege für dieselben Serveraktionen.
 - Optionale intelligente Bildkopplung mit XY-Bewegungen, Mindeststandzeiten, Haltefunktion und bewusstem Überschreiten von Schwellen. Hysterese und explizite Freigaben müssen verhindern, dass kleine musikalische Bewegungen neue Bilder auslösen.
 - Musikalische und visuelle Ereignisse koppeln. Kamerafahrten und langsame Zoombewegungen ergänzen.
@@ -39,3 +39,7 @@ Der unveränderte Node-Client aus Partnercommit 74e7db5 implementiert den authen
 Die Remote zeigt tatsächliche Parameter, angefragte und übernommene Spielart, Harmonie, Tonart, Transportbeobachtung, Originalpolygone und Rollen aus dem Plugin. Anschlagszähler markieren kurze Ereignisse. Veraltete Hostbeobachtungen werden kenntlich gemacht. DICHTE ersetzt die bisherige Bezeichnung vollständig. Ein Lautstärkeregler ist erst im separaten Studio-One-Paket sinnvoll.
 
 Simulation wird ausdrücklich im Vorbereitungsbereich gewählt. Beim Verlust einer realen Musikverbindung bleiben Musikbedienelemente gesperrt und die Präsentationssteuerung unabhängig verfügbar. Token und Netzwerkzuordnung gehören nicht in Projektdateien.
+
+## Stand 0.3 DEV
+
+Die konkrete Song-Lösung verwendet einen gemeinsamen stillen Erzähl-Loop und definierte Hörspielpositionen. Die hostseitige Regie soll am Clipende auch ohne LIVE-Verbindung in den Loop ausfahren. Feste Bilder folgen empfangenen Positionen, einschließlich Positionssprüngen. Pause in freien Abschnitten stoppt ausschließlich deren lokale Erzählzeit. Der tatsächliche Hoststopp ist eine getrennte Aktion. Die konkrete SDK-Anbindung und Windows-MIDI bleiben ein Machbarkeitstest. Bisherige Bibliotheks-/Präsentationsprojekte bleiben lesbar. Details und Grenzen stehen in STUDIO-ONE-ANBINDUNG.md.

@@ -1,6 +1,6 @@
 {
   "name": "stromschlag-live",
-  "version": "0.2.0-dev",
+  "version": "0.3.0-dev",
   "private": true,
   "type": "module",
   "description": "Lokale Präsentationsregie mit bidirektionaler STROMSCORE-Anbindung",
@@ -10,7 +10,7 @@
   "scripts": {
     "start": "node src/server.js",
     "test": "node --test tests/*.test.js",
-    "test:browser": "node tests/browser.js && node tests/browser-music.js",
+    "test:browser": "node tests/browser.js && node tests/browser-music.js && node tests/browser-daw.js",
     "package:windows": "python3 scripts/package_windows.py",
     "test:processor": "node tests/processor-e2e.js"
   },

@@ -22,13 +22,14 @@ expected = next(line.split()[0] for line in checksums.splitlines() if line.split
 actual = hashlib.sha256(archive.read_bytes()).hexdigest()
 if actual != expected:
     raise SystemExit('SHA256-Abweichung. Download verwerfen und Ursache pruefen.')
-staging = DIST / 'STROMSCHLAG-LIVE-0.2-DEV-Windows-x64'
+staging = DIST / 'STROMSCHLAG-LIVE-0.3-DEV-Windows-x64'
 if staging.exists():
     shutil.rmtree(staging)
 staging.mkdir()
-for folder in ['src', 'public', 'demo', 'docs']:
+for folder in ['src', 'public', 'demo', 'docs', 'studio-one']:
     shutil.copytree(ROOT / folder, staging / folder)
-for name in ['README.md', 'Start-Lokal.cmd', 'Start-WLAN.cmd', 'package.json', 'package-lock.json']:
+shutil.copytree(ROOT / 'scripts' / 'windows', staging / 'scripts' / 'windows')
+for name in ['README.md', 'Start-Lokal.cmd', 'Start-WLAN.cmd', 'Studio-One-Einrichtung.cmd', 'package.json', 'package-lock.json']:
     shutil.copy2(ROOT / name, staging / name)
 for dependency in ['ws', 'fflate']:
     shutil.copytree(ROOT / 'node_modules' / dependency, staging / 'node_modules' / dependency)

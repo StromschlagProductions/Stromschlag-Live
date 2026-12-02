@@ -1,5 +1,7 @@
 param([switch]$List,[string]$InputName,[string]$OutputName)
 $ErrorActionPreference='Stop'
+[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false)
+[Console]::InputEncoding=[System.Text.UTF8Encoding]::new($false)
 Add-Type -TypeDefinition @'
 using System;
 using System.Text;

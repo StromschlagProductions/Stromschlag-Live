@@ -42,7 +42,8 @@
           "media": "media/bild-4.png",
           "at": 8
         }
-      ]
+      ],
+      "dawStart": 20
     },
     {
       "id": "story",
@@ -92,7 +93,8 @@
           "media": "media/bild-6.png",
           "at": 7
         }
-      ]
+      ],
+      "dawStart": 60
     },
     {
       "id": "closing",

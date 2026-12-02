@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Studio One einrichten · 0.3 DEV</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>STROMSCHLAG LIVE · 0.3 DEV</h1>
+      <a href="/setup">Vorbereitung</a>
+    </header>
+    <main class="home panel stack">
+      <h2>Studio One · Machbarkeitstest</h2>
+      <p>
+        Die tatsächliche Verträglichkeit mit Studio One Pro 8 ist offen.
+        Positionssekunden, Locate, Transport und Mixerzuordnung müssen auf
+        Windows geprüft werden. Vollständige Anleitung im Paket unter
+        docs/STUDIO-ONE-EINRICHTUNG.md.
+      </p>
+      <ol class="stack">
+        <li>
+          Zwei getrennte virtuelle MIDI-Ports anlegen, beispielsweise LIVE to S1
+          und S1 to LIVE. Den Surface-Ordner studio-one/STROMSCHLAG-LIVE bei
+          geschlossenem Studio One in dessen Programmordner devices kopieren.
+          Danach das Gerät Stromschlag / LIVE 0.3 DEV – Prüfbetrieb hinzufügen.
+        </li>
+        <li>
+          Studio One empfängt von LIVE to S1 und sendet an S1 to LIVE. LIVE
+          verwendet die umgekehrten Richtungen.
+        </li>
+        <li>
+          Einen separaten Score-Bus LIVE_SCORE_ONLY anlegen. Ausschließlich ihn
+          der einzelnen Surface-Leiste zuordnen. Mikrofon, Hörspiel und Master
+          dürfen dort nicht liegen.
+        </li>
+        <li>
+          Hörspielclips auf definierte Songpositionen legen. Einen gemeinsamen
+          stillen Loop außerhalb aller Clips vorbereiten, beispielsweise 600–660
+          Sekunden. Diese Grenzen in LIVE eintragen.
+        </li>
+        <li>
+          Zuerst ohne Freigabe verbinden. Studio-One-Positionen 0, 60 und 123,5
+          Sekunden mit dem ungeprüften Wert in LIVE vergleichen. Bei Abweichung
+          abbrechen. Dann Prüfbetrieb freigeben und Transport, Locate und
+          ausschließlich den Score-Fader kontrolliert testen.
+        </li>
+        <li>
+          Im Cue Editor jeden festen Abschnitt seiner tatsächlichen
+          DAW-Startposition und Dauer zuordnen. Bilder, Start/Ende und relative
+          Bildzeiten vorbereiten. Speichern & ausprobieren startet die freie
+          Begrüßung im gemeinsamen Loop. WEITER startet den nächsten Ausschnitt.
+        </li>
+        <li>
+          Am Clipende muss die Surface im Host in den stillen Loop ausfahren.
+          Das Endbild wartet auf WEITER. Freie Erzählungen können beliebig viele
+          Loopdurchläufe nutzen. Erst weitere Freigabe startet den nächsten
+          Ausschnitt.
+        </li>
+      </ol>
+      <p>
+        Die C#-WinMM-Brücke ist kompiliert und die Regielogik mit
+        Prüfgegenstellen getestet. Eine Studio-One-, Windows-MIDI- oder
+        iPad-Hardwareabnahme wurde hier nicht durchgeführt. Bei ungeeignetem
+        Cursorverhalten wird keine Skalierung geraten. Die unabhängige
+        Musikremote und manuelle Bildbedienung bleiben verfügbar.
+      </p>
+    </main>
+  </body>
+</html>

@@ -129,7 +129,8 @@ const server = http.createServer(async (request, response) => {
         });
       if (request.method === "GET" && url.pathname === "/api/projects")
         return reply(response, 200, await store.list());
-      if(request.method === 'GET' && url.pathname === '/api/daw/ports')return reply(response,200,await daw.ports());
+      if (request.method === "GET" && url.pathname === "/api/daw/ports")
+        return reply(response, 200, await daw.ports());
       if (request.method === "GET" && url.pathname === "/api/music/instances") {
         return reply(response, 200, await music.instances());
       }
@@ -153,11 +154,19 @@ const server = http.createServer(async (request, response) => {
       }
       // Schreibzugriffe nacheinander ausführen, auch bei mehreren Editoren.
       const operation = async () => {
-        if(request.method==='POST'&&url.pathname==='/api/daw/configure'){
-          if(engine.transitioning)throw new Error('Abschnittswechsel läuft bereits.');
-          daw.configure(JSON.parse((await body(request,4096)).toString()));
-          engine.position=0;engine.anchor=engine.now();engine.frame=engine.section?.start||0;engine.status='paused';engine.synchronized=false;
-          return reply(response,200,{ok:true});
+        if (
+          request.method === "POST" &&
+          url.pathname === "/api/daw/configure"
+        ) {
+          if (engine.transitioning)
+            throw new Error("Abschnittswechsel läuft bereits.");
+          daw.configure(JSON.parse((await body(request, 4096)).toString()));
+          engine.position = 0;
+          engine.anchor = engine.now();
+          engine.frame = engine.section?.start || 0;
+          engine.status = "paused";
+          engine.synchronized = false;
+          return reply(response, 200, { ok: true });
         }
         if (
           request.method === "POST" &&
