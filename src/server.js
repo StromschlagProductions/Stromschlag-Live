@@ -10,6 +10,7 @@ import {
   timingSafeEqual,
 } from "node:crypto";
 import { WebSocketServer, WebSocket } from "ws";
+import { MusicController } from "./music.js";
 import { LiveEngine } from "./model.js";
 import { ProjectStore } from "./store.js";
 
@@ -31,6 +32,8 @@ if (!(await store.list()).length)
     recursive: true,
   });
 const engine = new LiveEngine();
+const music = new MusicController();
+engine.score = music;
 const first = (await store.list())[0];
 engine.start(await store.load(first.id), first.id);
 engine.status = "paused";
@@ -123,6 +126,9 @@ const server = http.createServer(async (request, response) => {
         });
       if (request.method === "GET" && url.pathname === "/api/projects")
         return reply(response, 200, await store.list());
+      if (request.method === "GET" && url.pathname === "/api/music/instances") {
+        return reply(response, 200, await music.instances());
+      }
       const parts = url.pathname.split("/").filter(Boolean);
       if (
         request.method === "GET" &&
@@ -143,6 +149,11 @@ const server = http.createServer(async (request, response) => {
       }
       // Schreibzugriffe nacheinander ausführen, auch bei mehreren Editoren.
       const operation = async () => {
+        if (request.method === "POST" && url.pathname === "/api/music/configure") {
+          await music.configure(JSON.parse((await body(request, 4096)).toString()));
+          broadcast();
+          return reply(response, 200, { ok: true });
+        }
         if (request.method === "POST" && url.pathname === "/api/import")
           return reply(response, 200, await store.import(await body(request)));
         if (request.method === "POST" && parts[1] === "images")
@@ -195,6 +206,7 @@ const server = http.createServer(async (request, response) => {
         "/remote": "remote.html",
         "/player": "player.html",
         "/editor": "editor.html",
+        "/setup": "setup.html",
       };
       const name = routes[url.pathname] || url.pathname.slice(1);
       if (!/^[a-zA-Z0-9_.-]+$/.test(name))
@@ -231,9 +243,9 @@ wss.on("connection", (client) => {
   client.on("pong", () => {
     client.alive = true;
   });
-  client.on("message", (raw) => {
+  client.on("message", async (raw) => {
     try {
-      engine.command(JSON.parse(raw));
+      await engine.command(JSON.parse(raw));
       broadcast();
     } catch (error) {
       client.send(JSON.stringify({ type: "error", error: error.message }));
@@ -260,7 +272,7 @@ const port = Number(process.env.PORT || 3000);
 const lan = process.argv.includes("--lan");
 server.listen(port, lan ? "0.0.0.0" : "127.0.0.1", () => {
   console.log(
-    `STROMSCHLAG LIVE 0.1 DEV — SIMULATION\nLokal: http://localhost:${port}\nDaten: ${data}`,
+    `STROMSCHLAG LIVE 0.2 DEV\nLokal: http://localhost:${port}\nDaten: ${data}`,
   );
   if (lan)
     for (const items of Object.values(os.networkInterfaces()))

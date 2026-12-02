@@ -79,6 +79,8 @@ try {
     } catch {}
     await new Promise((r) => setTimeout(r, 100));
   }
+  const access = await (await fetch(base + '/api/access')).json();
+  await fetch(base + '/api/music/configure', { method:'POST', headers:{'X-Live-Key':access.key,'Content-Type':'application/json'}, body:JSON.stringify({mode:'simulation'}) });
   browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_PATH || "/usr/bin/chromium",
     headless: true,
@@ -130,10 +132,10 @@ try {
   await client.waitForFunction(() =>
     document.querySelector("#connection").textContent.startsWith("Verbunden"),
   );
-  await remote.locator("#presence").fill("0.8");
-  await remote.locator("#presence").dispatchEvent("input");
+  await remote.locator("#density").fill("0.8");
+  await remote.locator("#density").dispatchEvent("input");
   await client.waitForFunction(
-    () => document.querySelector("#presence").value === "0.8",
+    () => document.querySelector("#density").value === "0.8",
   );
   pass("Mehrere Clients erhalten denselben musikalischen Zustand");
   const cdp = await context.newCDPSession(remote);

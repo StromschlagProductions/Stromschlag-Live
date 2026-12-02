@@ -1,0 +1,747 @@
+{
+  "stateRevision": 65,
+  "styles": [
+    {
+      "id": 0,
+      "name": "Neutral"
+    },
+    {
+      "id": 1,
+      "name": "John Barry"
+    },
+    {
+      "id": 2,
+      "name": "Bernard Herrmann"
+    },
+    {
+      "id": 3,
+      "name": "John Williams"
+    },
+    {
+      "id": 4,
+      "name": "Ennio Morricone"
+    },
+    {
+      "id": 5,
+      "name": "Dark Synth"
+    },
+    {
+      "id": 6,
+      "name": "Jerry Goldsmith"
+    },
+    {
+      "id": 7,
+      "name": "80s Pop-Rock"
+    },
+    {
+      "id": 8,
+      "name": "CUSTOM"
+    }
+  ],
+  "version": "4.0 DEV",
+  "enabled": true,
+  "simulated": false,
+  "parameters": {
+    "x": 0.100000001490116,
+    "y": 0.200000002980232,
+    "z": 0.649999976158142,
+    "density": 1,
+    "style": 8,
+    "harmonyLock": false
+  },
+  "library": {
+    "revision": 2,
+    "activeIndex": 0,
+    "fields": [
+      {
+        "index": 0,
+        "name": "Best of · Test"
+      },
+      {
+        "index": 1,
+        "name": "Zweites Feld"
+      }
+    ]
+  },
+  "customField": {
+    "schema": "stromscore.custom-field.live/1",
+    "name": "Best of · Test",
+    "points": [
+      {
+        "name": "Punkt 1",
+        "identity": "ea090ee7254629fc",
+        "x": 0.100000001490116,
+        "y": 0.200000002980232,
+        "region": [
+          [
+            0,
+            0
+          ],
+          [
+            0.233333319425583,
+            0
+          ],
+          [
+            0.233333304524422,
+            0.5
+          ],
+          [
+            0,
+            0.5
+          ]
+        ]
+      },
+      {
+        "name": "Punkt 2",
+        "identity": "c434d902dfea493d",
+        "x": 0.366666674613953,
+        "y": 0.200000002980232,
+        "region": [
+          [
+            0.233333319425583,
+            0
+          ],
+          [
+            0.500000059604645,
+            0
+          ],
+          [
+            0.50000011920929,
+            0.499999940395355
+          ],
+          [
+            0.233333304524422,
+            0.499999970197678
+          ]
+        ]
+      },
+      {
+        "name": "Punkt 3",
+        "identity": "f80c9fd0d721d5f8",
+        "x": 0.633333384990692,
+        "y": 0.200000002980232,
+        "region": [
+          [
+            0.500000059604645,
+            0
+          ],
+          [
+            0.766666769981384,
+            0
+          ],
+          [
+            0.766666769981384,
+            0.5
+          ],
+          [
+            0.500000059604645,
+            0.5
+          ]
+        ]
+      },
+      {
+        "name": "Punkt 4",
+        "identity": "19812d81cf705f8e",
+        "x": 0.900000035762787,
+        "y": 0.200000002980232,
+        "region": [
+          [
+            0.766666650772095,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0.499999940395355
+          ],
+          [
+            0.766666650772095,
+            0.499999940395355
+          ]
+        ]
+      },
+      {
+        "name": "Punkt 5",
+        "identity": "f1fe3fd3b6e322ec",
+        "x": 0.100000001490116,
+        "y": 0.800000011920929,
+        "region": [
+          [
+            0.23333328962326,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0.5
+          ],
+          [
+            0.23333328962326,
+            0.5
+          ]
+        ]
+      },
+      {
+        "name": "Punkt 6",
+        "identity": "a03e82bf63c2538",
+        "x": 0.366666674613953,
+        "y": 0.800000011920929,
+        "region": [
+          [
+            0.5,
+            1
+          ],
+          [
+            0.23333328962326,
+            1
+          ],
+          [
+            0.23333328962326,
+            0.500000059604645
+          ],
+          [
+            0.233333393931389,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      {
+        "name": "Punkt 7",
+        "identity": "bf55c6a5de3c6c60",
+        "x": 0.633333384990692,
+        "y": 0.800000011920929,
+        "region": [
+          [
+            0.76666671037674,
+            1
+          ],
+          [
+            0.50000011920929,
+            1
+          ],
+          [
+            0.50000011920929,
+            0.5
+          ],
+          [
+            0.500000178813934,
+            0.5
+          ],
+          [
+            0.76666671037674,
+            0.5
+          ]
+        ]
+      },
+      {
+        "name": "Punkt 8",
+        "identity": "9abdcf16beea9084",
+        "x": 0.900000035762787,
+        "y": 0.800000011920929,
+        "region": [
+          [
+            1,
+            0.5
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0.766666650772095,
+            1
+          ],
+          [
+            0.76666671037674,
+            0.5
+          ]
+        ]
+      }
+    ],
+    "selection": "nearest-point; ties: field order; adoption: complete cell at nominal bar",
+    "activeIdentity": "ea090ee7254629fc",
+    "targetIdentity": "ea090ee7254629fc",
+    "playing": true,
+    "x": 0.100000001490116,
+    "y": 0.200000002980232,
+    "z": 0.649999976158142,
+    "density": 1,
+    "harmonyLock": false,
+    "roles": [
+      {
+        "output": "LF",
+        "name": "Fläche lang",
+        "channel": 1,
+        "activeChannelMask": 0,
+        "claims": 0,
+        "active": false,
+        "attacks": 0,
+        "lastAttackTick": 0,
+        "planned": {
+          "kind": 1,
+          "id": 4,
+          "content": "0"
+        },
+        "heard": {
+          "kind": 0,
+          "id": 0,
+          "content": "0"
+        }
+      },
+      {
+        "output": "KF",
+        "name": "Fläche kurz",
+        "channel": 2,
+        "activeChannelMask": 2,
+        "claims": 5,
+        "active": true,
+        "attacks": 22,
+        "lastAttackTick": 7680,
+        "planned": {
+          "kind": 1,
+          "id": 4,
+          "content": "0"
+        },
+        "heard": {
+          "kind": 1,
+          "id": 4,
+          "content": "0"
+        }
+      },
+      {
+        "output": "LB",
+        "name": "Bass lang",
+        "channel": 3,
+        "activeChannelMask": 0,
+        "claims": 0,
+        "active": false,
+        "attacks": 0,
+        "lastAttackTick": 0,
+        "planned": {
+          "kind": 2,
+          "id": 6,
+          "content": "0"
+        },
+        "heard": {
+          "kind": 0,
+          "id": 0,
+          "content": "0"
+        }
+      },
+      {
+        "output": "KB",
+        "name": "Bass kurz",
+        "channel": 4,
+        "activeChannelMask": 8,
+        "claims": 1,
+        "active": true,
+        "attacks": 10,
+        "lastAttackTick": 7920,
+        "planned": {
+          "kind": 2,
+          "id": 6,
+          "content": "0"
+        },
+        "heard": {
+          "kind": 2,
+          "id": 6,
+          "content": "0"
+        }
+      },
+      {
+        "output": "AR",
+        "name": "Arp",
+        "channel": 5,
+        "activeChannelMask": 0,
+        "claims": 0,
+        "active": false,
+        "attacks": 0,
+        "lastAttackTick": 0,
+        "planned": {
+          "kind": 0,
+          "id": 0,
+          "content": "0"
+        },
+        "heard": {
+          "kind": 0,
+          "id": 0,
+          "content": "0"
+        }
+      },
+      {
+        "output": "TU",
+        "name": "Akzent Tupfer",
+        "channel": 6,
+        "activeChannelMask": 0,
+        "claims": 0,
+        "active": false,
+        "attacks": 2,
+        "lastAttackTick": 2880,
+        "planned": {
+          "kind": 0,
+          "id": 0,
+          "content": "0"
+        },
+        "heard": {
+          "kind": 4,
+          "id": 0,
+          "content": "0"
+        }
+      },
+      {
+        "output": "ST",
+        "name": "Akzent Stich",
+        "channel": 7,
+        "activeChannelMask": 64,
+        "claims": 1,
+        "active": true,
+        "attacks": 3,
+        "lastAttackTick": 7920,
+        "planned": {
+          "kind": 0,
+          "id": 0,
+          "content": "0"
+        },
+        "heard": {
+          "kind": 4,
+          "id": 0,
+          "content": "0"
+        }
+      },
+      {
+        "output": "GS",
+        "name": "Gegenstimme",
+        "channel": 8,
+        "activeChannelMask": 0,
+        "claims": 0,
+        "active": false,
+        "attacks": 0,
+        "lastAttackTick": 0,
+        "planned": {
+          "kind": 0,
+          "id": 0,
+          "content": "0"
+        },
+        "heard": {
+          "kind": 0,
+          "id": 0,
+          "content": "0"
+        }
+      },
+      {
+        "output": "HM",
+        "name": "Melodie",
+        "channel": 9,
+        "activeChannelMask": 256,
+        "claims": 1,
+        "active": true,
+        "attacks": 6,
+        "lastAttackTick": 7680,
+        "planned": {
+          "kind": 0,
+          "id": 0,
+          "content": "0"
+        },
+        "heard": {
+          "kind": 11,
+          "id": 0,
+          "content": "c04a75f837267137"
+        }
+      }
+    ],
+    "index": 0,
+    "revision": 2
+  },
+  "performedCustomField": {
+    "index": 0,
+    "name": "Best of · Test",
+    "selectionRevision": 2,
+    "points": [
+      {
+        "name": "Punkt 1",
+        "identity": "ea090ee7254629fc"
+      },
+      {
+        "name": "Punkt 2",
+        "identity": "c434d902dfea493d"
+      },
+      {
+        "name": "Punkt 3",
+        "identity": "f80c9fd0d721d5f8"
+      },
+      {
+        "name": "Punkt 4",
+        "identity": "19812d81cf705f8e"
+      },
+      {
+        "name": "Punkt 5",
+        "identity": "f1fe3fd3b6e322ec"
+      },
+      {
+        "name": "Punkt 6",
+        "identity": "a03e82bf63c2538"
+      },
+      {
+        "name": "Punkt 7",
+        "identity": "bf55c6a5de3c6c60"
+      },
+      {
+        "name": "Punkt 8",
+        "identity": "9abdcf16beea9084"
+      }
+    ]
+  },
+  "requested": {
+    "style": 8,
+    "customIdentity": "ea090ee7254629fc",
+    "resolved": true,
+    "interpretation": null
+  },
+  "performed": {
+    "observed": true,
+    "sequence": 424,
+    "atTick": 8141,
+    "sourceStyle": 0,
+    "label": "Punkt 1",
+    "customIdentity": "ea090ee7254629fc",
+    "x": 0.100000001490116,
+    "y": 0.200000002980232,
+    "z": 0.649999976158142,
+    "density": 1,
+    "key": 9,
+    "harmonyLocked": true,
+    "interpretation": {
+      "sourceStyle": 0,
+      "harmonyId": 1012,
+      "pad": 3,
+      "bass": 5,
+      "arp": 1,
+      "group": 0
+    }
+  },
+  "transition": {
+    "customPending": false,
+    "customAtTick": 0,
+    "alternativePending": false,
+    "alternativeAtTick": 0
+  },
+  "harmony": {
+    "valid": true,
+    "templateId": 1012,
+    "templateName": "Terz-Treppe",
+    "chordIndex": 0,
+    "rootRelative": 0,
+    "type": 2,
+    "name": "Amaj7",
+    "key": 9
+  },
+  "roles": [
+    {
+      "output": "LF",
+      "name": "Fläche lang",
+      "channel": 1,
+      "activeChannelMask": 0,
+      "claims": 0,
+      "active": false,
+      "attacks": 0,
+      "lastAttackTick": 0,
+      "planned": {
+        "kind": 1,
+        "id": 4,
+        "content": "0"
+      },
+      "heard": {
+        "kind": 0,
+        "id": 0,
+        "content": "0"
+      }
+    },
+    {
+      "output": "KF",
+      "name": "Fläche kurz",
+      "channel": 2,
+      "activeChannelMask": 2,
+      "claims": 5,
+      "active": true,
+      "attacks": 22,
+      "lastAttackTick": 7680,
+      "planned": {
+        "kind": 1,
+        "id": 4,
+        "content": "0"
+      },
+      "heard": {
+        "kind": 1,
+        "id": 4,
+        "content": "0"
+      }
+    },
+    {
+      "output": "LB",
+      "name": "Bass lang",
+      "channel": 3,
+      "activeChannelMask": 0,
+      "claims": 0,
+      "active": false,
+      "attacks": 0,
+      "lastAttackTick": 0,
+      "planned": {
+        "kind": 2,
+        "id": 6,
+        "content": "0"
+      },
+      "heard": {
+        "kind": 0,
+        "id": 0,
+        "content": "0"
+      }
+    },
+    {
+      "output": "KB",
+      "name": "Bass kurz",
+      "channel": 4,
+      "activeChannelMask": 8,
+      "claims": 1,
+      "active": true,
+      "attacks": 10,
+      "lastAttackTick": 7920,
+      "planned": {
+        "kind": 2,
+        "id": 6,
+        "content": "0"
+      },
+      "heard": {
+        "kind": 2,
+        "id": 6,
+        "content": "0"
+      }
+    },
+    {
+      "output": "AR",
+      "name": "Arp",
+      "channel": 5,
+      "activeChannelMask": 0,
+      "claims": 0,
+      "active": false,
+      "attacks": 0,
+      "lastAttackTick": 0,
+      "planned": {
+        "kind": 0,
+        "id": 0,
+        "content": "0"
+      },
+      "heard": {
+        "kind": 0,
+        "id": 0,
+        "content": "0"
+      }
+    },
+    {
+      "output": "TU",
+      "name": "Akzent Tupfer",
+      "channel": 6,
+      "activeChannelMask": 0,
+      "claims": 0,
+      "active": false,
+      "attacks": 2,
+      "lastAttackTick": 2880,
+      "planned": {
+        "kind": 0,
+        "id": 0,
+        "content": "0"
+      },
+      "heard": {
+        "kind": 4,
+        "id": 0,
+        "content": "0"
+      }
+    },
+    {
+      "output": "ST",
+      "name": "Akzent Stich",
+      "channel": 7,
+      "activeChannelMask": 64,
+      "claims": 1,
+      "active": true,
+      "attacks": 3,
+      "lastAttackTick": 7920,
+      "planned": {
+        "kind": 0,
+        "id": 0,
+        "content": "0"
+      },
+      "heard": {
+        "kind": 4,
+        "id": 0,
+        "content": "0"
+      }
+    },
+    {
+      "output": "GS",
+      "name": "Gegenstimme",
+      "channel": 8,
+      "activeChannelMask": 0,
+      "claims": 0,
+      "active": false,
+      "attacks": 0,
+      "lastAttackTick": 0,
+      "planned": {
+        "kind": 0,
+        "id": 0,
+        "content": "0"
+      },
+      "heard": {
+        "kind": 0,
+        "id": 0,
+        "content": "0"
+      }
+    },
+    {
+      "output": "HM",
+      "name": "Melodie",
+      "channel": 9,
+      "activeChannelMask": 256,
+      "claims": 1,
+      "active": true,
+      "attacks": 6,
+      "lastAttackTick": 7680,
+      "planned": {
+        "kind": 0,
+        "id": 0,
+        "content": "0"
+      },
+      "heard": {
+        "kind": 11,
+        "id": 0,
+        "content": "c04a75f837267137"
+      }
+    }
+  ],
+  "alternative": {
+    "status": "ready",
+    "history": 0,
+    "backAvailable": false
+  },
+  "transport": {
+    "observed": true,
+    "playing": true,
+    "hostPlaying": true,
+    "preview": false,
+    "bypassed": false
+  },
+  "connected": true,
+  "schema": "stromscore.live/1",
+  "type": "state",
+  "instanceId": "ed9cde7bee894232a15fd69091fc8946",
+  "session": "5dcca65cf2634c37870123d987e717d7"
+}

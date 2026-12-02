@@ -51,6 +51,7 @@ export function command(action, extra = {}) {
         : `${Date.now()}-${Math.random()}`,
       session: state.session,
       sectionId: state.section?.id,
+      musicSession: state.music?.controlSession,
       action,
       ...extra,
     }),
@@ -103,7 +104,7 @@ function connect() {
       status.textContent = received
         ? "Unterbrochen · verbinde erneut…"
         : "Verbindung fehlt · Zugang prüfen";
-    document.querySelectorAll("[data-live]").forEach((el) => {
+    document.querySelectorAll("[data-live], [data-music]").forEach((el) => {
       el.disabled = true;
     });
     setTimeout(connect, 1500);
