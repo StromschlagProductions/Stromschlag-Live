@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DeviceDefinition vendor="Stromschlag" name="LIVE 0.3 DEV – Prüfbetrieb" classID="{AD5C3446-19D7-43D9-9A13-6BB7C60AB9FE}" category="Surface" nativeCode="JSControlSurfaceDevice" classFile="LiveDevice.js" classFile.functionName="createStromschlagLiveDevice" surfaceFile="StromschlagLive.surface.xml" surfacePlacementSize="1" scriptFile="LiveComponent.js" scriptFile.functionName="createStromschlagLiveComponent" feedbackSupported="1"/>

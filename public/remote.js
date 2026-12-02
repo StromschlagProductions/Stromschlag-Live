@@ -268,7 +268,7 @@ function renderMusic() {
     expired: "Alternative verfallen",
   }[score.alternative?.status];
   $("#score-status").textContent =
-    `${observation}${pendingTransition ? " · Übernahme ausstehend" : ""}${alternativeStatus ? " · " + alternativeStatus : ""} · Hörspieluhr simuliert · Lautstärke folgt`;
+    `${observation}${pendingTransition ? " · Übernahme ausstehend" : ""}${alternativeStatus ? " · " + alternativeStatus : ""}`;
   $("#roles").classList.toggle(
     "stale",
     !score.simulated && score.hostObservation !== "current",
@@ -347,3 +347,25 @@ window.addEventListener("keydown", (event) => {
   }
 });
 boot();
+
+let volumeTimer, volumeSession, volumeValue;
+$('#score-volume').addEventListener('input',event=>{
+ if(!connected||!state.daw?.ready||!state.daw.busAssigned)return;
+ volumeValue=Number(event.target.value);
+ if(!volumeTimer){volumeSession=state.daw.session;volumeTimer=setTimeout(()=>{if(connected&&volumeSession===state.daw.session)command('dawVolume',{value:volumeValue});volumeTimer=null;},40);}
+});
+$('#daw-stop').onclick=()=>command('dawStop');
+window.addEventListener('live-state',()=>{
+ const daw=state.daw||{mode:'simulation'};
+ const real=daw.mode==='surface';
+ $('#score-volume').disabled=!connected||!daw.ready||!daw.busAssigned;
+ if(!volumeTimer&&document.activeElement!==$('#score-volume'))$('#score-volume').value=daw.volume??0;
+ $('#daw-stop').disabled=!connected||!real||!daw.ready;
+ if(real){
+  $('#mode').textContent=state.section?.type==='timed'?'HÖRSPIEL · DAW':'LIVE · HOST-LOOP';
+  $('#transport').textContent=state.transportError||(!daw.observed?'DAW-Position fehlt':state.section?.type==='timed'?(state.synchronized?'DAW-synchron':'DAW-Synchronität fehlt'):'Freie Erzählung · Host läuft unabhängig');
+  $('#next').disabled=!daw.ready||state.transitioning||state.status==='complete';
+  $('#pause').disabled=state.section?.type==='timed'?!daw.ready:!['running','paused'].includes(state.status);
+ }
+ $('#score-status').textContent+=' · '+(real?'Studio-One-Surface · Prüfbetrieb':'Hörspieluhr simuliert · Score-Fader nicht verbunden');
+});

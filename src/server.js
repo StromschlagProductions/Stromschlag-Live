@@ -10,6 +10,7 @@ import {
   timingSafeEqual,
 } from "node:crypto";
 import { WebSocketServer, WebSocket } from "ws";
+import { DawController } from "./daw.js";
 import { MusicController } from "./music.js";
 import { LiveEngine } from "./model.js";
 import { ProjectStore } from "./store.js";
@@ -34,6 +35,8 @@ if (!(await store.list()).length)
 const engine = new LiveEngine();
 const music = new MusicController();
 engine.score = music;
+const daw = new DawController();
+engine.daw = daw;
 const first = (await store.list())[0];
 engine.start(await store.load(first.id), first.id);
 engine.status = "paused";
@@ -126,6 +129,7 @@ const server = http.createServer(async (request, response) => {
         });
       if (request.method === "GET" && url.pathname === "/api/projects")
         return reply(response, 200, await store.list());
+      if(request.method === 'GET' && url.pathname === '/api/daw/ports')return reply(response,200,await daw.ports());
       if (request.method === "GET" && url.pathname === "/api/music/instances") {
         return reply(response, 200, await music.instances());
       }
@@ -149,6 +153,12 @@ const server = http.createServer(async (request, response) => {
       }
       // Schreibzugriffe nacheinander ausführen, auch bei mehreren Editoren.
       const operation = async () => {
+        if(request.method==='POST'&&url.pathname==='/api/daw/configure'){
+          if(engine.transitioning)throw new Error('Abschnittswechsel läuft bereits.');
+          daw.configure(JSON.parse((await body(request,4096)).toString()));
+          engine.position=0;engine.anchor=engine.now();engine.frame=engine.section?.start||0;engine.status='paused';engine.synchronized=false;
+          return reply(response,200,{ok:true});
+        }
         if (
           request.method === "POST" &&
           url.pathname === "/api/music/configure"
@@ -184,7 +194,7 @@ const server = http.createServer(async (request, response) => {
           return reply(response, 200, { project, etag: etag(project) });
         }
         if (request.method === "POST" && parts[1] === "start") {
-          engine.start(await store.load(parts[2]), parts[2]);
+          await engine.start(await store.load(parts[2]), parts[2]);
           broadcast();
           return reply(response, 200, { ok: true });
         }
@@ -277,7 +287,7 @@ const port = Number(process.env.PORT || 3000);
 const lan = process.argv.includes("--lan");
 server.listen(port, lan ? "0.0.0.0" : "127.0.0.1", () => {
   console.log(
-    `STROMSCHLAG LIVE 0.2 DEV\nLokal: http://localhost:${port}\nDaten: ${data}`,
+    `STROMSCHLAG LIVE 0.3 DEV\nLokal: http://localhost:${port}\nDaten: ${data}`,
   );
   if (lan)
     for (const items of Object.values(os.networkInterfaces()))

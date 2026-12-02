@@ -52,6 +52,7 @@ export function validateProject(project) {
       )
         throw new Error("Ungültiger Bildzeitpunkt.");
     }
+    if (section.dawStart !== undefined && section.dawStart !== null && (!Number.isFinite(section.dawStart) || section.dawStart < 0 || section.dawStart > 86400)) throw new Error('Ungültige DAW-Startposition.');
     for (const key of ["start", "end"]) {
       if (
         !Number.isInteger(section[key]) ||
@@ -77,12 +78,24 @@ export class LiveEngine {
     this.blackout = false;
     this.seen = new Set();
     this.revision = 0;
+    this.transitioning = false;
+    this.lastAdvanceAt = -Infinity;
+    this.transportError = '';
+    this.transitionSerial = 0;
   }
   get section() {
     return this.project?.sections[this.sectionIndex];
   }
-  start(project, projectId) {
-    this.project = validateProject(project);
+  async start(project, projectId) {
+    const prepared = validateProject(project);
+    if (this.transitioning) throw new Error('Abschnittswechsel läuft bereits.');
+    this.transitionSerial++;
+    if (this.daw?.mode === 'surface') {
+      if(prepared.sections.some(section=>section.type==='timed'&&!Number.isFinite(section.dawStart)))throw new Error('Allen Hörspielabschnitten eine DAW-Startposition zuordnen.');
+      this.transitioning = true;
+      try { await this.daw.enter(prepared.sections[0]); } finally { this.transitioning = false; }
+    }
+    this.project = prepared;
     this.projectId = projectId;
     this.session = randomUUID();
     this.sectionIndex = 0;
@@ -96,7 +109,44 @@ export class LiveEngine {
     this.frame = this.section.start;
     this.revision++;
   }
+  async advanceDaw() {
+    if (this.transitioning || this.now() - this.lastAdvanceAt < 600) return;
+    this.lastAdvanceAt = this.now();
+    if (this.sectionIndex >= this.project.sections.length - 1) {
+      // Abschluss bewahrt die musikalische Zeitbasis im gemeinsamen Live-Loop.
+      await this.daw.enter({type:'live'}); this.status='complete'; return;
+    }
+    const serial=++this.transitionSerial;
+    this.transitioning=true;
+    try {
+      await this.daw.enter(this.project.sections[this.sectionIndex+1]);
+      if(serial!==this.transitionSerial)throw new Error('Abschnittswechsel abgebrochen.');
+      this.sectionIndex++;this.enter();this.transportError='';
+    } catch(error) { this.transportError=error.message; throw error; }
+    finally { this.transitioning=false; }
+  }
+  synchronizeDaw() {
+    const observed=this.daw.snapshot();
+    this.synchronized=false;
+    if(this.transitioning||!this.section||this.status==='complete'||this.status==='ended')return;
+    if(this.section.type==='live')return;
+    if(!observed.observed||!observed.ready||!Number.isFinite(this.section.dawStart)){this.transportError='Tatsächliche DAW-Position fehlt';return;}
+    if(observed.completedCue&&observed.completedCue===this.daw.cueId){
+      this.position=this.section.duration;this.frame=this.section.end;this.status='ended';this.synchronized=true;
+      if(this.section.autoNext)this.advanceDaw().catch(error=>{this.transportError=error.message;});
+      return;
+    }
+    const relative=observed.position-this.section.dawStart;
+    if(relative<-.1||relative>this.section.duration+.2){this.transportError='DAW-Position außerhalb dieses Abschnitts';return;}
+    const previous=this.position;
+    this.position=Math.max(0,Math.min(this.section.duration,relative));
+    this.synchronized=true;this.transportError='';this.status=observed.playing?'running':'paused';
+    const cues=this.section.frames.map((frame,index)=>({...frame,index})).filter(frame=>frame.at!==null&&frame.at<=this.position&&frame.at>0).sort((a,b)=>a.at-b.at);
+    if(this.position<previous||Math.abs(this.position-previous)>.5){this.frame=cues.length?cues.at(-1).index:this.section.start;}
+    else if(cues.length&&cues.at(-1).at>previous)this.frame=cues.at(-1).index;
+  }
   tick() {
+    if(this.daw?.mode==='surface'){this.synchronizeDaw();return;}
     if (this.status !== "running") return;
     const previous = this.position;
     const current = this.now();
@@ -139,12 +189,17 @@ export class LiveEngine {
       return this.score.set(message.values || {}, message.musicSession);
     else if (message.action === "musicOp")
       return this.score.operate(message.payload, message.musicSession);
+    else if (message.action === 'dawVolume') return this.daw.volume(message.value,message.dawSession);
+    else if (message.action === 'dawStop') {
+      this.transitionSerial++; return this.daw.stop();
+    }
     else if (message.action === "blackout")
       this.blackout = Boolean(message.value);
     else {
       if (!this.section || message.sectionId !== this.section.id) return;
       switch (message.action) {
         case "next":
+          if(this.daw?.mode==='surface')return this.advanceDaw();
           if (this.sectionIndex < this.project.sections.length - 1) {
             this.sectionIndex++;
             this.enter();
@@ -160,6 +215,10 @@ export class LiveEngine {
           );
           break;
         case "pause":
+          if(this.daw?.mode==='surface'&&this.section.type==='timed'){
+            if(this.transitioning)throw new Error('Abschnittswechsel läuft bereits.');
+            return this.daw.togglePause();
+          }
           if (this.status === "running") this.status = "paused";
           else if (this.status === "paused") {
             this.anchor = this.now();
@@ -182,7 +241,7 @@ export class LiveEngine {
       ]?.media ||
       null;
     return {
-      version: "0.2 DEV",
+      version: "0.3 DEV",
       session: this.session,
       revision: this.revision,
       projectId: this.projectId,
@@ -197,6 +256,10 @@ export class LiveEngine {
       status: this.status,
       blackout: this.blackout,
       music: this.score.snapshot(),
+      daw: this.daw?.snapshot() || {mode:'simulation'},
+      synchronized: Boolean(this.synchronized),
+      transitioning: this.transitioning,
+      transportError: this.transportError,
     };
   }
 }

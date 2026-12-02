@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ControlSurface>
+  <Controls>
+    <Control name="position" options="transmit receive"/>
+    <Control name="playing" options="transmit receive"/>
+    <Control name="loop" options="transmit receive"/>
+    <Control name="gotoLoop" type="trigger" options="receive"/>
+    <Control name="bus" type="textdisplay" options="transmit"/>
+    <Control name="volume" options="transmit receive"/>
+  </Controls>
+  <Mappings>
+    <DeviceMapping device="TransportPanel" name="LiveTransport">
+      <PlainValue control="position" param="freeCursorTime"/>
+      <Value control="playing" param="start"/>
+      <Value control="loop" param="loop"/>
+      <Command control="gotoLoop" command.category="Transport" command.name="Goto Loop Start"/>
+    </DeviceMapping>
+    <DeviceMapping device="MixerConsole" name="LiveMixer">
+      <PlacementBank target="RemoteBank" pagesize="1" name="ScoreOnly">
+        <Strip><String control="bus" param="label"/><Value control="volume" param="volume"/></Strip>
+      </PlacementBank>
+    </DeviceMapping>
+  </Mappings>
+</ControlSurface>

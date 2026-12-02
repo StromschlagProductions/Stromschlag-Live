@@ -52,7 +52,7 @@
         ausschließlich dieselbe gewählte Kennung erneut gesucht. Lautstärke und
         DAW-Transport folgen in einem späteren Paket.</small
       >
-    </main>
+    <hr style="width:100%;border:0;border-top:1px solid var(--line)"><h3>Studio One · Prüfbetrieb</h3><p>Die mitgelieferte Surface und zwei getrennte virtuelle MIDI-Ports einrichten. Die Verträglichkeit mit Studio One 8 muss am Zielrechner geprüft werden. Der gemeinsame stille Loop hält den Hosttransport während freier Erzählungen aktiv.</p><div class="form-grid"><label>Empfangen von Studio One<select id="daw-input"></select></label><label>Senden an Studio One<select id="daw-output"></select></label><label>Exakter Score-Bus-Name<input id="daw-bus" value="LIVE_SCORE_ONLY"></label><label>Stiller Loop · Start (s)<input id="live-start" type="number" min="0" value="600"></label><label>Stiller Loop · Ende (s)<input id="live-end" type="number" min="0" value="660"></label></div><label class="check"><input type="checkbox" id="daw-confirm">Prüfbetrieb für Transport und ausschließlich zugeordneten Score-Bus ausdrücklich freigeben</label><div class="row"><button id="daw-refresh">MIDI-Ports aktualisieren</button><button id="daw-connect">Surface verbinden</button><button id="daw-simulation">Präsentationsuhr ausdrücklich simulieren</button></div><p id="daw-status" role="status"></p><p id="daw-raw"></p><a href="/studio-one-guide.html" target="_blank">Einrichtung und erster vollständiger Ablauf ↗</a></main>
     <script type="module" src="/setup.js"></script>
   </body>
 </html>

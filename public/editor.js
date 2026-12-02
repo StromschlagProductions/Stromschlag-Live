@@ -1,4 +1,4 @@
-import { $, api, boot, notice } from "./common.js";
+import { $, api, boot, notice, state } from "./common.js";
 const uuid = () =>
   globalThis.crypto?.randomUUID?.() ||
   `id-${Date.now()}-${Math.random().toString(16).slice(2)}`;
@@ -23,6 +23,7 @@ function makeSection() {
     start: 0,
     end: 0,
     studioOneRef: "",
+    dawStart: null,
     frames: [],
   };
 }
@@ -106,6 +107,8 @@ function render() {
   $("#auto-next").checked = Boolean(item.autoNext);
   $("#auto-next").disabled = item.type === "live";
   $("#studio-ref").value = item.studioOneRef || "";
+  $('#daw-start').value=item.dawStart??'';$('#daw-start').disabled=item.type==='live';
+  $('#capture-daw').disabled=item.type==='live'||!state?.daw?.ready;
   renderFrames();
 }
 function adjustFrames(operation) {
@@ -322,3 +325,7 @@ window.addEventListener(
   }),
 );
 boot();
+
+$('#daw-start').oninput=event=>{section().dawStart=event.target.value===''?null:Number(event.target.value);changed();};
+$('#capture-daw').onclick=()=>{if(!state?.daw?.ready){notice('Aktuelle DAW-Position fehlt.');return;}section().dawStart=state.daw.position;changed();render();};
+window.addEventListener('live-state',()=>{if(project)$('#capture-daw').disabled=section().type==='live'||!state?.daw?.ready;});

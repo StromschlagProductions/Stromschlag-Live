@@ -74,7 +74,7 @@
               step="0.01"
           /></label>
         </div>
-        <div class="music-actions">
+        <label class="score-volume">LAUTSTÄRKE · SCORE<input id="score-volume" data-daw disabled type="range" min="0" max="1" step="0.001" aria-label="Lautstärke des zugeordneten Score-Busses"></label><div class="music-actions">
           <button id="hold" data-music disabled>Harmonie halten</button
           ><button id="alternative" data-music disabled>Alternative</button
           ><button id="back" data-music disabled>Zurück</button>
@@ -146,7 +146,7 @@
             Pause</button
           ><button id="blackout" data-live disabled>Schwarzblende</button>
         </div>
-        <button id="next" class="primary" data-live disabled data-action="next">
+        <button id="daw-stop" data-daw disabled>DAW STOPP</button><button id="next" class="primary" data-live disabled data-action="next">
           WEITER →</button
         ><small id="score-status"
           >Musikbetrieb vorbereiten · Hörspieluhr simuliert · Lautstärke

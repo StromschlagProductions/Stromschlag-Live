@@ -62,3 +62,14 @@ window.addEventListener("live-state", () => {
   }
 });
 boot();
+
+async function dawPorts(){
+ const ports=await(await api('/api/daw/ports')).json();
+ $('#daw-input').replaceChildren(new Option('Empfangsport ausdrücklich wählen',''),...(ports.inputs||[]).map(name=>new Option(name,name)));
+ $('#daw-output').replaceChildren(new Option('Sendeport ausdrücklich wählen',''),...(ports.outputs||[]).map(name=>new Option(name,name)));
+ if(!ports.available)notice(ports.message||'Windows-MIDI-Ports nicht verfügbar.');
+}
+$('#daw-refresh').onclick=run(dawPorts);
+$('#daw-connect').onclick=async()=>{try{await api('/api/daw/configure',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'surface',input:$('#daw-input').value,output:$('#daw-output').value,bus:$('#daw-bus').value,liveStart:Number($('#live-start').value),liveEnd:Number($('#live-end').value),confirmed:$('#daw-confirm').checked})});notice('');}catch(error){notice(error.message);}};
+$('#daw-simulation').onclick=run(()=>api('/api/daw/configure',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'simulation'})}));
+window.addEventListener('live-state',()=>{$('#daw-status').textContent=state.daw?.message||'DAW nicht eingerichtet';$('#daw-raw').textContent=state.daw?.observed?'Ungeprüfter Positionswert '+state.daw.position+' · vor Freigabe mit der Sekundenanzeige im Song abgleichen':'';});
