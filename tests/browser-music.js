@@ -90,7 +90,7 @@ try {
     .evaluate((canvas) => [
       ...canvas.getContext("2d").getImageData(100, 800, 1, 1).data,
     ]);
-  assert.deepEqual(pixel, [101, 82, 82, 255]);
+  assert.deepEqual(pixel, [63, 52, 53, 255]); // LIVE-SERIES-Feldfarbe #3F3435.
   await page.locator("#density").fill("0.37");
   await page.locator("#density").dispatchEvent("input");
   await waitFor(() => first.state.parameters.density === 0.37);
@@ -177,3 +177,4 @@ try {
   await second.close();
   await fs.rm(root, { recursive: true, force: true });
 }
+

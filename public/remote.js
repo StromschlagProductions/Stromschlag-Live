@@ -102,18 +102,18 @@ function drawRegions() {
   const context = canvas.getContext("2d");
   context.clearRect(0, 0, 1000, 1000);
   const colors = [
-    "#655252",
-    "#65594e",
-    "#79644e",
-    "#6e6950",
-    "#625d70",
-    "#68715a",
-    "#8a7950",
-    "#454e50",
-    "#535e6c",
-    "#74765a",
-    "#7b6f5c",
-    "#82795f",
+    "#3F3435",
+    "#443C31",
+    "#51412D",
+    "#424735",
+    "#393B4B",
+    "#2E463F",
+    "#58472E",
+    "#273A40",
+    "#303F4E",
+    "#414B3E",
+    "#4B4037",
+    "#514A39",
   ];
   for (const [index, region] of (regions || []).entries()) {
     const el = document.createElement("div");
@@ -138,7 +138,7 @@ function drawRegions() {
         context.closePath();
         context.fillStyle = colors[index % colors.length];
         context.fill();
-        context.strokeStyle = "#e7e2d520";
+        context.strokeStyle = "#AAB4BE40";
         context.lineWidth = 1;
         context.stroke();
       }
@@ -397,3 +397,4 @@ window.addEventListener("live-state", () => {
       ? "Studio-One-Surface · Prüfbetrieb"
       : "Hörspieluhr simuliert · Score-Fader nicht verbunden");
 });
+
