@@ -1,11 +1,19 @@
+/* LIVE SERIES palette and original Selawik Bold, from Stromclip release/1.0. */
+@font-face {
+  font-family: "Selawik Product";
+  src: url("/selawkb.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   color-scheme: dark;
-  --bg: #181a18;
-  --panel: #222521;
-  --line: #3a3e35;
-  --ink: #e7e2d5;
-  --muted: #a9ad9f;
-  --gold: #c8b784;
+  --bg: #15191E;
+  --panel: #15191E;
+  --line: #39434D;
+  --ink: #EEEEEE;
+  --muted: #AAB4BE;
+  --gold: #E0AA5A;
   font-family:
     system-ui,
     -apple-system,
@@ -29,8 +37,8 @@ select {
 button,
 .button {
   min-height: 48px;
-  border: 1px solid #515648;
-  background: #30352c;
+  border: 1px solid #8296A8;
+  background: #272D34;
   color: var(--ink);
   padding: 10px 18px;
   border-radius: 7px;
@@ -43,7 +51,7 @@ button,
 }
 button:hover,
 a.button:hover {
-  background: #414735;
+  background: #343E48;
 }
 button:disabled {
   opacity: 0.4;
@@ -52,7 +60,7 @@ button:disabled {
 button.primary,
 a.primary {
   background: var(--gold);
-  color: #20231c;
+  color: #090D11;
   border-color: var(--gold);
   font-weight: 750;
 }
@@ -61,8 +69,8 @@ button.danger {
 }
 input,
 select {
-  background: #191c18;
-  border: 1px solid #4e5547;
+  background: #090D11;
+  border: 1px solid #39434D;
   color: var(--ink);
   padding: 9px;
   border-radius: 5px;
@@ -142,7 +150,7 @@ nav {
 }
 .status {
   font-size: 0.8rem;
-  color: #bcc79e;
+  color: #79D5A0;
 }
 .disconnected .status {
   color: #e7af87;
@@ -196,13 +204,13 @@ nav {
   height: 100%;
   max-width: 100%;
   max-height: 650px;
-  border: 1px solid #777965;
+  border: 1px solid #39434D;
   border-radius: 12px;
   overflow: hidden;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
-  background: #555a49;
+  background: #090D11;
 }
 #regions {
   position: absolute;
@@ -215,22 +223,22 @@ nav {
   justify-content: center;
   text-align: center;
   font-size: clamp(10px, 1.2vw, 15px);
-  color: #e2ddd0;
+  color: #EEEEEE;
   border: 1px solid #ffffff08;
 }
 #point {
   position: absolute;
   width: 15px;
   height: 15px;
-  border: 2px solid #fff3d4;
-  background: #d7c58d;
+  border: 2px solid #EEEEEE;
+  background: #E0AA5A;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
 #ring {
   position: absolute;
-  border: 2px solid #e8d8a4aa;
+  border: 2px solid #E0AA5A99;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   pointer-events: none;
@@ -253,14 +261,14 @@ nav {
 }
 .role {
   flex: 1;
-  background: #383d32;
+  background: #272D34;
   border-radius: 2px;
   overflow: hidden;
 }
 .role span {
   display: block;
   height: 100%;
-  background: #b9b089;
+  background: #77C4A2;
 }
 .cue {
   display: flex;
@@ -301,7 +309,7 @@ figure {
 .preview {
   flex: 1;
   min-height: 0;
-  background: #0b0c0b;
+  background: #090D11;
   border: 1px solid var(--line);
   border-radius: 6px;
   display: flex;
@@ -424,7 +432,7 @@ td input[type="number"] {
   font-size: 0.8rem;
 }
 :focus-visible {
-  outline: 3px solid #e0cc8d;
+  outline: 3px solid #E0AA5A;
   outline-offset: 3px;
 }
 @media (max-width: 900px) {
@@ -518,7 +526,7 @@ td input[type="number"] {
   bottom: 10px;
   z-index: 2;
   font-size: 0.72rem;
-  color: #e7e2d5b0;
+  color: #EEEEEEb0;
   pointer-events: none;
 }
 #performed-point {
@@ -526,7 +534,7 @@ td input[type="number"] {
   width: 9px;
   height: 9px;
   border: 1px solid #fff;
-  background: #25271e;
+  background: #090D11;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   pointer-events: none;
@@ -595,7 +603,7 @@ td input[type="number"] {
 }
 @keyframes attack {
   from {
-    background: #d0c29380;
+    background: #77C4A280;
   }
   to {
     background: transparent;
@@ -626,3 +634,89 @@ td input[type="number"] {
   padding: 8px;
   font-size: 0.8rem;
 }
+
+
+/* Shared LIVE SERIES instrument finish. Geometry and transport remain independent. */
+:root { --display: #090D11; --green: #77C4A2; }
+body { background: linear-gradient(180deg, #222930 0, #15191E 150px); }
+header { height: 96px; padding: 12px 24px; margin: 0 24px; padding-inline: 0; }
+header .brand { align-items: center; gap: 14px; min-width: 0; }
+.brand-logo { width: 68px; height: 68px; object-fit: contain; flex-shrink: 0; }
+.brand-copy { display: grid; gap: 5px; }
+h1 { font-family: "Selawik Product", system-ui, sans-serif; font-weight: 700;
+  font-size: clamp(20px, 2.5vw, 32px); letter-spacing: 0; line-height: 1.05; }
+.brand-caption { color: var(--gold); font-size: 11px; letter-spacing: .08em; }
+.version { white-space: nowrap; }
+header nav a { color: var(--muted); font-size: 13px; text-decoration: none; }
+header nav a:hover { color: var(--gold); }
+.status { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line);
+  border-radius: 9px; background: var(--display); padding: 12px; color: #79D5A0; }
+.status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+.panel { background: var(--display); border-radius: 9px; }
+button, .button { font-weight: 600; transition: background-color .12s, border-color .12s; }
+button.primary, a.primary { background: #76542C; border-color: var(--gold); color: var(--ink); }
+button.primary:hover, a.primary:hover { background: #946B38; }
+button.held { background: #76542C; border-color: var(--gold); color: #EEEEEE; }
+button[aria-pressed="true"] { box-shadow: inset 0 -3px var(--gold); }
+button:disabled { opacity: .45; }
+input, select { background: var(--display); }
+input[type="range"] { accent-color: var(--gold); cursor: pointer; }
+input[type="range"]:disabled { cursor: default; }
+label { font-size: 13px; }
+.eyebrow { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+.remote { height: calc(100dvh - 96px); gap: 24px; padding: 16px 24px; }
+.music { gap: 8px; }
+.field-wrap { border: 1px solid var(--line); background: var(--display); border-radius: 9px;
+  padding: 10px; overflow: hidden; }
+#field { border-radius: 5px; background-color: var(--display);
+  background-image: linear-gradient(#39434D38 1px, transparent 1px), linear-gradient(90deg, #39434D38 1px, transparent 1px);
+  background-size: 20% 20%; }
+#point { background: var(--gold); box-shadow: 0 0 0 4px #E0AA5A22; }
+#performed-point { border-color: var(--green); background: var(--display); }
+#field-name { color: var(--muted); }
+.music-controls { gap: 12px; }
+.music-controls label { color: var(--ink); font-size: 12px; font-weight: 600; }
+.music-actions button { min-height: 44px; }
+.selectors select { min-height: 44px; }
+.role span { background: var(--green); }
+.cue { padding: 18px; gap: 12px; }
+#section-name { font-size: clamp(21px, 2.2vw, 30px); }
+.transport-info { padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+#position { color: var(--gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.preview { background: #000; }
+#next { min-height: 72px; font-size: 22px; letter-spacing: .04em; }
+#score-status { line-height: 1.4; font-size: 12px; }
+.section-item .selected { background: #76542C; color: var(--ink); }
+.home { margin: 40px auto; }
+.home .eyebrow { color: var(--gold); }
+.home h2 { font-size: clamp(28px, 4vw, 40px); }
+.home p { line-height: 1.6; }
+.home.stack .row { margin-top: 0; }
+summary { cursor: pointer; font-size: 12px; min-height: 24px; }
+@media (min-width: 851px) and (max-height: 800px) {
+  header { height: 80px; }
+  .brand-logo { width: 56px; height: 56px; }
+  .remote { height: calc(100dvh - 80px); padding-block: 10px; gap: 18px; }
+  .music { gap: 5px; }
+  .cue { gap: 9px; padding: 14px; }
+  .previews { min-height: 90px; }
+  #next { min-height: 60px; }
+  .field-wrap { padding: 6px; }
+}
+@media (max-width: 850px) {
+  header { margin: 0 16px; height: auto; min-height: 80px; flex-wrap: wrap; padding: 10px 0; }
+  header .brand { gap: 9px; }
+  .brand-logo { width: 48px; height: 48px; }
+  .brand-caption { font-size: 9px; }
+  header nav { flex-wrap: wrap; gap: 12px; }
+  .status { padding: 8px; }
+  .remote { height: auto; padding: 12px; }
+}
+@media (max-width: 650px), (orientation: portrait) and (max-width: 850px) {
+  .field-wrap { flex: auto; }
+  .cue { min-height: 500px; }
+  .music-actions button { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { button, .button { transition: none; } .role.hit { animation: none; } }
+/* Explicit hidden state wins over the shared inline-flex button appearance. */
+[hidden] { display: none !important; }

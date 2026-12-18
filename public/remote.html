@@ -11,7 +11,7 @@
       name="apple-mobile-web-app-status-bar-style"
       content="black-translucent"
     />
-    <meta name="theme-color" content="#181a18" />
+    <meta name="theme-color" content="#15191E" />
     <link rel="manifest" href="/app.webmanifest" />
     <link rel="apple-touch-icon" href="/icon.png" />
     <title>Live Remote · STROMSCHLAG</title>
@@ -20,8 +20,8 @@
   <body>
     <header>
       <div class="brand">
-        <h1>STROMSCHLAG LIVE</h1>
-        <span class="version">0.3 DEV</span>
+        <img class="brand-logo" src="/stromschlag-logo.png" alt="Stromschlag Audio" width="68" height="68" /><div class="brand-copy"><h1>STROMSCHLAG LIVE</h1><span class="brand-caption">LIVE SERIES · PRÄSENTATION &amp; MUSIKREGIE</span></div>
+        <span class="version">v0.3 DEV</span>
       </div>
       <nav>
         <a href="/setup">Musik vorbereiten</a
@@ -159,8 +159,7 @@
           ><button id="blackout" data-live disabled>Schwarzblende</button
           ><button id="daw-stop" data-daw disabled>DAW STOPP</button>
         </div>
-        <button id="daw-stop" data-daw disabled>DAW STOPP</button
-        ><button
+        <button
           id="next"
           class="primary"
           data-live
@@ -177,3 +176,4 @@
     <script type="module" src="/remote.js"></script>
   </body>
 </html>
+

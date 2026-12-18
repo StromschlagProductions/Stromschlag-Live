@@ -3,7 +3,8 @@
   "short_name": "LIVE",
   "start_url": "/remote",
   "display": "standalone",
-  "background_color": "#181a18",
-  "theme_color": "#181a18",
+  "background_color": "#15191E",
+  "theme_color": "#15191E",
   "icons": [{ "src": "/icon.png", "sizes": "800x450", "type": "image/png" }]
 }
+
